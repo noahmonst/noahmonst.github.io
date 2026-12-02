@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doghouse Media | Music videos, visualizers, websites</title>
+  <meta name="description" content="Doghouse Media: music videos, visualizers, experimental edits and hand-coded websites. US, working remote.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=15">
+</head>
+<body>
+  <header class="top">
+    <a class="mark" href="#">doghouse media</a>
+    <nav>
+      <a href="#work">Video</a>
+      <a href="#web">Web</a>
+      <a href="#contact" class="cta">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Full-bleed silent supercut of every piece, on loop -->
+    <section class="hero" aria-label="Showreel">
+      <video id="montage" src="media/montage.mp4?v=15" poster="media/montage.jpg?v=15" muted loop playsinline autoplay preload="auto"></video>
+      <div class="hud" aria-hidden="true">
+        <span class="rec">REC</span>
+        <span id="tc">00:00:00:00</span>
+        <span id="loop">LOOP 001</span>
+      </div>
+      <h1 class="word">doghouse<span>media</span></h1>
+      <p class="tag">Music videos &middot; visualizers &middot; websites</p>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="track">
+        <span>Music videos</span><span>Visualizers</span><span>Datamosh</span><span>Kinetic type</span>
+        <span>After Effects</span><span>Blender</span><span>TouchDesigner</span><span>Sound design</span><span>Websites</span>
+        <span>Music videos</span><span>Visualizers</span><span>Datamosh</span><span>Kinetic type</span>
+        <span>After Effects</span><span>Blender</span><span>TouchDesigner</span><span>Sound design</span><span>Websites</span>
+      </div>
+    </div>
+
+    <section class="work" id="work">
+      <div class="head">
+        <h2>Video</h2>
+        <p id="count"></p>
+      </div>
+      <!-- Cards are built by main.js from works.js -->
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section class="web" id="web">
+      <div class="head">
+        <h2>Web</h2>
+        <p>Hand-coded &middot; mobile-first &middot; no templates</p>
+      </div>
+      <div class="web-grid">
+        <!-- Live, scaled-down preview of the demo; links to the full page. -->
+        <a class="demo" href="demos/northbrook-detail/">
+          <div class="demo-frame" aria-hidden="true">
+            <iframe src="demos/northbrook-detail/" title="" tabindex="-1" loading="lazy"></iframe>
+          </div>
+          <div class="cap"><span class="n">W1</span><span class="s">Local service redesign &middot; concept, fictional business</span><span class="t">Open &rarr;</span></div>
+        </a>
+        <ul class="offer">
+          <li><b>Redesign</b><span>Up to 5 pages, mobile-first, forms, SEO basics, launched on your domain</span><em>from $1,200</em></li>
+          <li><b>Landing page</b><span>One page built to get calls or bookings</span><em>from $450</em></li>
+          <li><b>Care plan</b><span>Hosting kept current, small edits, monthly checks</span><em>from $75/mo</em></li>
+          <li><b>Store or booking</b><span>Hosted checkout or booking added to your site</span><em>quoted</em></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2>Get in<br>touch.</h2>
+      <!-- CONTACT: change this address in one place -->
+      <a class="mail" id="mail" href="mailto:noahjcolvin11@gmail.com">Email Doghouse Media</a>
+      <p>US, working remote. Send the song, the brief or your current website, plus your deadline. No footage yet? I can shoot too, depending on location. Questions welcome.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; <span id="yr"></span> Doghouse Media</span>
+    <span>Music and source footage in edits belong to their owners.</span>
+  </footer>
+
+  <dialog id="viewer" aria-label="Work viewer">
+    <video muted loop playsinline></video>
+    <div class="bar">
+      <button type="button" data-step="-1" aria-label="Previous">&larr;</button>
+      <div class="meta"><span class="idx"></span></div>
+      <button type="button" data-step="1" aria-label="Next">&rarr;</button>
+      <button type="button" class="close" aria-label="Close">&times;</button>
+    </div>
+  </dialog>
+
+  <div class="cursor" aria-hidden="true">VIEW</div>
+
+  <script src="works.js?v=15"></script>
+  <script src="main.js?v=15"></script>
+</body>
+</html>

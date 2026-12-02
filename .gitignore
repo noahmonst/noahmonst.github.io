@@ -1,0 +1,4 @@
+# Build scripts reference local drive paths; not needed on the live site
+tools/
+*.ps1
+.impeccable/
