@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Pitch mockup: keep out of search results. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Steak House Restaurant, Barre VT | Concept mockup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --oxblood: #5a1414;
+      --ember: #b5471f;
+      --cream: #f6efe4;
+      --ink: #1d1512;
+      --muted: #6d5f57;
+      --line: #e3d6c4;
+      --serif: "Fraunces", Georgia, serif;
+      --sans: "Inter", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font: 17px/1.6 var(--sans); }
+    a { color: inherit; }
+
+    /* Concept label: always visible so nobody mistakes this for the real site. */
+    .concept {
+      background: var(--ink); color: #fff; font-size: 13px; text-align: center; padding: 8px 16px;
+    }
+    .concept b { color: #ffcf9e; }
+    /* Placeholder marker for anything the owner still needs to confirm. */
+    .ph { background: #fff3c4; color: #5c4a00; border: 1px dashed #c9a227; padding: 1px 6px; border-radius: 4px; font-size: .9em; }
+
+    header {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding: 18px clamp(16px, 5vw, 64px); border-bottom: 1px solid var(--line);
+    }
+    .logo { font: 900 22px var(--serif); letter-spacing: -.01em; color: var(--oxblood); text-decoration: none; }
+    .logo small { display: block; font: 600 11px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .call-top { font-weight: 600; text-decoration: none; white-space: nowrap; }
+
+    .hero { padding: clamp(48px, 9vw, 112px) clamp(16px, 5vw, 64px); background: var(--oxblood); color: var(--cream); }
+    .hero p.kicker { margin: 0 0 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: 13px; color: #ffcf9e; }
+    .hero h1 { margin: 0; font: 900 clamp(44px, 8vw, 96px)/.95 var(--serif); letter-spacing: -.02em; max-width: 12ch; }
+    .hero .lede { max-width: 46ch; font-size: 19px; margin: 20px 0 32px; color: #f1e1cf; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block; padding: 15px 24px; border-radius: 999px; font-weight: 600; text-decoration: none;
+      background: var(--cream); color: var(--oxblood);
+    }
+    .btn.alt { background: transparent; color: var(--cream); border: 2px solid rgba(246,239,228,.5); }
+    .btn:focus-visible { outline: 3px solid #ffcf9e; outline-offset: 3px; }
+
+    section { padding: clamp(48px, 8vw, 96px) clamp(16px, 5vw, 64px); }
+    h2 { font: 700 clamp(30px, 4.5vw, 46px)/1.05 var(--serif); margin: 0 0 24px; color: var(--oxblood); }
+
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .fact { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+    .fact b { display: block; font: 900 30px var(--serif); color: var(--ember); }
+
+    .menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
+    .menu h3 { font: 700 22px var(--serif); margin: 0 0 8px; border-bottom: 2px solid var(--ember); padding-bottom: 6px; }
+    .menu ul { list-style: none; margin: 0; padding: 0; }
+    .menu li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dotted var(--line); color: var(--muted); }
+
+    .visit { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; background: #fff; border-top: 1px solid var(--line); }
+    .hours { width: 100%; border-collapse: collapse; }
+    .hours td { padding: 8px 0; border-bottom: 1px solid var(--line); }
+    .hours td:last-child { text-align: right; }
+
+    footer { padding: 28px clamp(16px, 5vw, 64px) 96px; font-size: 14px; color: var(--muted); }
+
+    /* Phone: one-tap call bar pinned to the bottom. */
+    .callbar {
+      position: fixed; left: 0; right: 0; bottom: 0; display: none; gap: 8px; padding: 10px;
+      background: var(--ink); box-shadow: 0 -4px 18px rgba(0,0,0,.25);
+    }
+    .callbar a { flex: 1; text-align: center; padding: 14px; border-radius: 10px; font-weight: 600; text-decoration: none; background: var(--ember); color: #fff; }
+    .callbar a.alt { background: #3a2d28; }
+    @media (max-width: 760px) {
+      .visit { grid-template-columns: 1fr; }
+      .callbar { display: flex; }
+      .call-top { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="concept"><b>Concept mockup</b> made by Doghouse Media for Steak House Restaurant. Not the restaurant's official site. <span class="ph">Yellow boxes</span> = details to confirm with the owner.</div>
+
+  <header>
+    <a class="logo" href="#">Steak House<small>Barre, Vermont &middot; since 1972</small></a>
+    <a class="call-top" href="tel:+18024799181">Call 802-479-9181</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="kicker">Family-run since 1972</p>
+      <h1>Steak and seafood on Route 302.</h1>
+      <p class="lede">The Palmisano family has been cooking in Barre for over fifty years. Full bar, gluten-free options, and a table for you tonight.</p>
+      <div class="btns">
+        <a class="btn" href="tel:+18024799181">Call to reserve</a>
+        <a class="btn alt" href="#menu">See the menu</a>
+        <a class="btn alt" href="https://www.google.com/maps/search/?api=1&query=1239+US+Route+302+Barre+VT+05641">Directions</a>
+      </div>
+    </section>
+
+    <section aria-label="At a glance">
+      <div class="facts">
+        <div class="fact"><b>1972</b>Serving Barre for over 50 years</div>
+        <div class="fact"><b>Steak &amp; seafood</b>The classics, done the same way for decades</div>
+        <div class="fact"><b>Full bar</b>Cocktails, beer and wine</div>
+        <div class="fact"><b>Gluten-free</b>Options on the menu, just ask</div>
+      </div>
+    </section>
+
+    <section id="menu" style="background:#fff;border-block:1px solid var(--line)">
+      <h2>Menu</h2>
+      <p style="margin-top:-12px;color:var(--muted)">Your real menu goes here, with prices, easy to update when it changes. <span class="ph">needs menu from owner</span></p>
+      <div class="menu">
+        <div>
+          <h3>Steaks</h3>
+          <ul><li><span class="ph">Cut name</span><span class="ph">$</span></li><li><span class="ph">Cut name</span><span class="ph">$</span></li><li><span class="ph">Cut name</span><span class="ph">$</span></li></ul>
+        </div>
+        <div>
+          <h3>Seafood</h3>
+          <ul><li><span class="ph">Dish name</span><span class="ph">$</span></li><li><span class="ph">Dish name</span><span class="ph">$</span></li><li><span class="ph">Dish name</span><span class="ph">$</span></li></ul>
+        </div>
+        <div>
+          <h3>Bar</h3>
+          <ul><li><span class="ph">Drinks list</span><span class="ph">$</span></li><li><span class="ph">Specials</span><span class="ph">$</span></li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit" id="visit">
+      <div>
+        <h2>Hours</h2>
+        <!-- Online listings disagree on hours; this table is the one source of truth once the owner confirms. -->
+        <table class="hours">
+          <tr><td>Monday</td><td class="ph">confirm</td></tr>
+          <tr><td>Tuesday</td><td class="ph">confirm</td></tr>
+          <tr><td>Wednesday</td><td class="ph">confirm</td></tr>
+          <tr><td>Thursday</td><td class="ph">confirm</td></tr>
+          <tr><td>Friday</td><td class="ph">confirm</td></tr>
+          <tr><td>Saturday</td><td class="ph">confirm</td></tr>
+          <tr><td>Sunday</td><td class="ph">confirm</td></tr>
+        </table>
+        <p style="color:var(--muted);font-size:14px">One correct set of hours here, and the same hours pushed to Google, so nobody shows up to a closed door.</p>
+      </div>
+      <div>
+        <h2>Find us</h2>
+        <p><b>1239 US Route 302</b><br>Barre, VT 05641</p>
+        <p><a href="tel:+18024799181">802-479-9181</a></p>
+        <p><a class="btn" style="background:var(--oxblood);color:var(--cream)" href="https://www.google.com/maps/search/?api=1&query=1239+US+Route+302+Barre+VT+05641">Open in Maps</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Concept design and code by Doghouse Media. Steak House Restaurant name and details belong to the restaurant.</footer>
+
+  <nav class="callbar" aria-label="Quick actions">
+    <a href="tel:+18024799181">Call</a>
+    <a class="alt" href="https://www.google.com/maps/search/?api=1&query=1239+US+Route+302+Barre+VT+05641">Directions</a>
+    <a class="alt" href="#menu">Menu</a>
+  </nav>
+</body>
+</html>

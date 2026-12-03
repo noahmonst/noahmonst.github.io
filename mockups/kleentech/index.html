@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Pitch mockup: keep out of search results. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Kleentech, Williston VT | Concept mockup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0c1f33;
+      --blue: #1565c0;
+      --aqua: #2bd4c5;
+      --bg: #f4f7fa;
+      --ink: #0f1b26;
+      --muted: #5b6b7a;
+      --line: #dbe3ea;
+      --font: "Manrope", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--font); }
+    a { color: inherit; }
+
+    /* Concept label: always visible so nobody mistakes this for the real site. */
+    .concept { background: #000; color: #fff; font-size: 13px; text-align: center; padding: 8px 16px; }
+    .concept b { color: var(--aqua); }
+    .ph { background: #fff3c4; color: #5c4a00; border: 1px dashed #c9a227; padding: 1px 6px; border-radius: 4px; font-size: .9em; }
+
+    header {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding: 16px clamp(16px, 5vw, 64px); background: var(--navy); color: #fff;
+    }
+    .logo { font-weight: 800; font-size: 22px; letter-spacing: -.02em; text-decoration: none; }
+    .logo span { color: var(--aqua); }
+    .call-top { font-weight: 600; text-decoration: none; }
+
+    .hero {
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center;
+      padding: clamp(48px, 8vw, 104px) clamp(16px, 5vw, 64px);
+      background: linear-gradient(160deg, var(--navy) 0%, #12385c 100%); color: #fff;
+    }
+    .hero h1 { margin: 0; font-size: clamp(38px, 6vw, 68px); line-height: 1.02; letter-spacing: -.03em; font-weight: 800; }
+    .hero h1 em { font-style: normal; color: var(--aqua); }
+    .hero p { color: #c6d4e2; font-size: 19px; max-width: 44ch; }
+    .badge { display: inline-flex; gap: 8px; align-items: center; padding: 6px 12px; border-radius: 999px; background: rgba(43,212,197,.14); color: var(--aqua); font-weight: 600; font-size: 14px; margin-bottom: 16px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .btn { display: inline-block; padding: 15px 24px; border-radius: 10px; font-weight: 800; text-decoration: none; background: var(--aqua); color: var(--navy); border: 0; font: inherit; font-weight: 800; cursor: pointer; }
+    .btn.alt { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.35); }
+    .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--aqua); outline-offset: 2px; }
+
+    /* Quote card in the hero */
+    .quote { background: #fff; color: var(--ink); border-radius: 16px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+    .quote h2 { margin: 0 0 4px; font-size: 22px; }
+    .quote p.note { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+    label { display: block; font-size: 14px; font-weight: 600; margin: 12px 0 4px; }
+    input, select, textarea { width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: #fff; }
+    .quote .btn { width: 100%; margin-top: 16px; }
+    .sent { display: none; margin-top: 12px; padding: 12px; border-radius: 8px; background: #e6faf7; color: #0b5c55; font-weight: 600; }
+
+    section { padding: clamp(48px, 8vw, 96px) clamp(16px, 5vw, 64px); }
+    h2.sec { font-size: clamp(28px, 4vw, 42px); letter-spacing: -.02em; margin: 0 0 8px; }
+    .sub { color: var(--muted); margin: 0 0 32px; }
+    .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+    .svc { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+    .svc h3 { margin: 0 0 6px; font-size: 20px; }
+    .svc p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+    .svc .price { font-weight: 800; color: var(--blue); }
+
+    .where { background: #fff; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .where .callout { background: #e8f1fb; border-left: 4px solid var(--blue); padding: 16px; border-radius: 8px; font-size: 15px; }
+
+    footer { padding: 28px clamp(16px, 5vw, 64px) 96px; font-size: 14px; color: var(--muted); }
+
+    .callbar { position: fixed; left: 0; right: 0; bottom: 0; display: none; gap: 8px; padding: 10px; background: var(--navy); }
+    .callbar a { flex: 1; text-align: center; padding: 14px; border-radius: 10px; font-weight: 800; text-decoration: none; background: var(--aqua); color: var(--navy); }
+    .callbar a.alt { background: #1f3a57; color: #fff; }
+    @media (max-width: 860px) {
+      .hero, .where { grid-template-columns: 1fr; }
+      .callbar { display: flex; }
+      .call-top { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="concept"><b>Concept mockup</b> made by Doghouse Media for Kleentech. Not Kleentech's official site. <span class="ph">Yellow boxes</span> = details to confirm with the owner. The form sends nothing.</div>
+
+  <header>
+    <a class="logo" href="#">Kleen<span>tech</span></a>
+    <a class="call-top" href="tel:+18025980038">Call (802) 598-0038</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <span class="badge">Williston, VT &middot; Chittenden County</span>
+        <h1>Ceramic coating, undercoating and detailing that <em>outlast Vermont winters.</em></h1>
+        <p>Protect your paint from road salt and your frame from rust. See what each service costs, then get a quote in a minute.</p>
+        <div class="btns">
+          <a class="btn" href="#quote">Get a quote</a>
+          <a class="btn alt" href="tel:+18025980038">Call now</a>
+        </div>
+      </div>
+
+      <!-- Demo quote form: validated client-side only, nothing is sent. -->
+      <form class="quote" id="quote" novalidate>
+        <h2>Free quote</h2>
+        <p class="note">Tell us about your vehicle. We reply the same day. <span class="ph">confirm reply time</span></p>
+        <label for="svc">Service</label>
+        <select id="svc" required>
+          <option value="">Choose one</option>
+          <option>Ceramic coating</option>
+          <option>Undercoating</option>
+          <option>Full detail</option>
+          <option>Wash</option>
+        </select>
+        <label for="veh">Year, make and model</label>
+        <input id="veh" required placeholder="2021 Subaru Outback">
+        <label for="ph">Phone or email</label>
+        <input id="ph" required placeholder="So we can send your quote">
+        <button class="btn" type="submit">Send request</button>
+        <div class="sent" id="sent" role="status">Demo only: in the real site this goes straight to your phone and inbox.</div>
+      </form>
+    </section>
+
+    <section id="services">
+      <h2 class="sec">Services</h2>
+      <p class="sub">Clear packages and starting prices, so customers call ready to book. <span class="ph">prices from owner</span></p>
+      <div class="services">
+        <div class="svc"><h3>Ceramic coating</h3><p>Long-lasting gloss and protection from salt, sap and UV. Washes clean in minutes.</p><span class="price ph">from $</span></div>
+        <div class="svc"><h3>Undercoating</h3><p>Rust protection for the frame and underbody before the salt trucks come out.</p><span class="price ph">from $</span></div>
+        <div class="svc"><h3>Full detail</h3><p>Inside and out: deep interior clean, paint wash and protection.</p><span class="price ph">from $</span></div>
+        <div class="svc"><h3>Wash</h3><p>Regular exterior wash to keep salt off your paint through the season.</p><span class="price ph">from $</span></div>
+      </div>
+    </section>
+
+    <section class="where" id="where">
+      <div>
+        <h2 class="sec">Where to find us</h2>
+        <p><b class="ph">confirm: 200 Boyer Circle or 495 Industrial Ave?</b><br>Williston, VT</p>
+        <p><a href="tel:+18025980038">(802) 598-0038</a></p>
+        <p>Hours: <span class="ph">confirm</span></p>
+      </div>
+      <div class="callout">
+        Right now online directories list two different addresses for Kleentech. A site like this gives customers one correct address, map link and hours, and the same details get updated on Google.
+      </div>
+    </section>
+  </main>
+
+  <footer>Concept design and code by Doghouse Media. Kleentech name and details belong to Kleentech.</footer>
+
+  <nav class="callbar" aria-label="Quick actions">
+    <a href="tel:+18025980038">Call</a>
+    <a class="alt" href="#quote">Quote</a>
+  </nav>
+
+  <script>
+    // Demo validation: show the confirmation only when all fields are filled.
+    document.getElementById('quote').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!this.checkValidity()) { this.reportValidity(); return; }
+      document.getElementById('sent').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
