@@ -2,3 +2,8 @@
 tools/
 *.ps1
 .impeccable/
+
+# Impeccable working files and per-mockup product records stay local
+.impeccable/
+mockups/*/PRODUCT.md
+mockups/*/DESIGN.md*

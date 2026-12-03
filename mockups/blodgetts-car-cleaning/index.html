@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Pitch mockup: keep out of search results. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Blodgett's Car Cleaning | Redesign concept</title>
+  <meta name="description" content="Redesign concept for Blodgett's Car Cleaning, mobile car detailing in Vermont. Made by Doghouse Media.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1780558852670-3f49298ecc1f?w=1800&q=72&auto=format">
+  <style>
+    /* Three inks (asphalt, salt, sign green) + plow-light amber reserved for booking. */
+    :root {
+      --asphalt: #151718;
+      --asphalt-2: #22262a;
+      --asphalt-line: #353b40;
+      --salt: #eef0ec;
+      --salt-2: #dfe3dd;
+      --salt-ink: #4a524f;        /* secondary text on salt, 7:1 */
+      --fog: #b8c1bd;             /* secondary text on asphalt, 9:1 */
+      --sign: #0a6b3d;            /* highway guide-sign green */
+      --sign-deep: #075230;
+      --sign-text: #ffffff;
+      --amber: #f6b40a;           /* plow light: booking only */
+      --amber-press: #d99a00;
+      --hazard: #ffd21f;
+      --font: "Overpass", "Highway Gothic", "Arial Narrow", sans-serif;
+      --gutter: clamp(16px, 5vw, 72px);
+      --ease-out: cubic-bezier(.16, 1, .3, 1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0; background: var(--asphalt); color: var(--salt);
+      font: 400 18px/1.6 var(--font); -webkit-font-smoothing: antialiased;
+      caret-color: var(--amber);
+    }
+    ::selection { background: var(--amber); color: var(--asphalt); }
+    html { scrollbar-color: var(--asphalt-line) var(--asphalt); }
+    a { color: inherit; text-underline-offset: .18em; }
+    :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
+    img { display: block; max-width: 100%; }
+    .tab { font-variant-numeric: tabular-nums lining-nums; }
+    .icon { width: 1.1em; height: 1.1em; flex: none; }
+
+    /* Concept label: always visible, can't be mistaken for the real site. */
+    .concept {
+      position: relative; z-index: 40; background: var(--hazard); color: #1a1600;
+      font-size: 14px; line-height: 1.4; padding: 8px var(--gutter); text-align: center;
+    }
+    .concept strong { font-weight: 800; }
+    .ph {
+      background: #fff2b8; color: #4d3d00; border: 1px dashed #b08900;
+      padding: 1px 6px; border-radius: 4px; font-size: max(.86em, 13px); font-weight: 600; white-space: normal;
+    }
+
+    /* Header */
+    .top {
+      position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 24px;
+      padding: 12px var(--gutter); background: rgba(21, 23, 24, .94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--asphalt-line);
+    }
+    .plate {
+      display: inline-flex; flex-direction: column; text-decoration: none; line-height: 1;
+      background: var(--sign); color: var(--sign-text); padding: 9px 14px 7px; border-radius: 7px;
+      box-shadow: inset 0 0 0 2px var(--sign), inset 0 0 0 4px #fff;
+    }
+    .plate b { font-weight: 900; font-size: 20px; letter-spacing: .02em; }
+    .plate span { font-weight: 600; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; margin-top: 3px; }
+    .top nav { display: flex; gap: 22px; margin-left: auto; font-weight: 600; font-size: 15px; }
+    .top nav a { text-decoration: none; color: var(--fog); }
+    .top nav a:hover { color: var(--salt); text-decoration: underline; }
+    .book {
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none; border: 0; cursor: pointer;
+      background: var(--amber); color: var(--asphalt); font: 800 16px/1 var(--font);
+      padding: 15px 22px 13px; border-radius: 10px;
+      box-shadow: 0 4px 10px -4px rgba(0, 0, 0, .45);
+      transition: transform .2s var(--ease-out), background .2s;
+    }
+    .book:hover { background: #ffc531; transform: translateY(-1px); }
+    .book:active { background: var(--amber-press); transform: translateY(0); }
+    .top .book { padding: 11px 16px 9px; font-size: 15px; }
+
+    /* Hero: polished paint under a salt crust the visitor scrubs away. */
+    .hero { position: relative; min-height: min(88svh, 860px); overflow: hidden; background: #0d0f10; }
+    .hero img {
+      /* Mirrored and widened so the polisher lands right of the text column and the
+         stock photo's shirt lettering falls off the right edge. */
+      position: absolute; top: 0; left: 0; width: 140%; height: 100%; max-width: none;
+      object-fit: cover; object-position: 0% 50%; transform: scaleX(-1);
+    }
+    /* Every photo is graded into the three inks: grayscale, then sign green multiplied in. */
+    .ink { filter: grayscale(1) contrast(1.12) brightness(.82); }
+    .tint { position: absolute; inset: 0; pointer-events: none; background: var(--sign); mix-blend-mode: multiply; opacity: .62; }
+    .hero .tint { z-index: 1; opacity: .36; }
+    .hero img.ink { filter: grayscale(1) contrast(1.15) brightness(1.04); }
+    .hero::before { /* scrim behind the text column, top and left */
+      content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(13,15,16,.9) 0%, rgba(13,15,16,.72) 34%, rgba(13,15,16,0) 62%),
+        linear-gradient(180deg, rgba(13,15,16,.7) 0%, rgba(13,15,16,0) 45%);
+    }
+    #gloss { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
+    #salt { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; touch-action: pan-y; cursor: crosshair; }
+    .hero-copy {
+      position: relative; z-index: 3; padding: clamp(40px, 8vh, 96px) var(--gutter) 0; max-width: 1100px;
+      pointer-events: none;
+    }
+    .hero-copy > * { pointer-events: auto; }
+    .hero h1 {
+      margin: 0; font-weight: 900; line-height: .92; letter-spacing: -.02em;
+      font-size: clamp(46px, 8.2vw, 96px); max-width: 11ch; text-wrap: balance;
+    }
+    .hero .lede { margin: 22px 0 28px; max-width: 34ch; font-size: clamp(18px, 1.6vw, 21px); color: #dde3df; }
+    .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .ghost {
+      display: inline-flex; align-items: center; gap: 8px; padding: 14px 20px 12px; border-radius: 10px;
+      font-weight: 800; font-size: 16px; text-decoration: none; color: var(--salt);
+      border: 2px solid rgba(238, 240, 236, .45); background: rgba(13,15,16,.82);
+    }
+    .ghost:hover { border-color: var(--salt); }
+    .scrub-hint {
+      position: absolute; z-index: 3; right: var(--gutter); bottom: 22px; display: flex; align-items: center; gap: 10px;
+      background: rgba(21,23,24,.82); color: var(--salt); padding: 10px 14px 8px; border-radius: 999px;
+      font-weight: 600; font-size: 14px; pointer-events: none; transition: opacity .4s;
+    }
+    .scrub-hint output { color: var(--salt); font-weight: 900; }
+
+    /* Shared section rhythm */
+    section { padding: clamp(64px, 10vw, 128px) var(--gutter); }
+    h2 {
+      margin: 0 0 14px; font-weight: 900; line-height: .95; letter-spacing: -.015em;
+      font-size: clamp(36px, 5.4vw, 68px); text-wrap: balance; max-width: 16ch;
+    }
+    .intro { max-width: 58ch; margin: 0 0 40px; }
+
+    /* Prices: salt ground, lane signs pick the vehicle, rows not cards. */
+    .prices { background: var(--salt); color: var(--asphalt); }
+    .prices .intro { color: var(--salt-ink); }
+    /* Overhead lane-use sign: one green panel, a down arrow per lane, the chosen lane lit. */
+    .lanes { margin: 0 0 40px; padding: 0; border: 0; min-width: 0; }
+    .lanes legend { font-weight: 800; font-size: 15px; margin-bottom: 12px; color: var(--asphalt); }
+    .gantry {
+      display: grid; grid-template-columns: repeat(3, 1fr); max-width: 720px;
+      background: var(--sign); border-radius: 12px; padding: 6px;
+      box-shadow: inset 0 0 0 3px var(--sign), inset 0 0 0 5px #fff, 0 12px 24px -16px rgba(0,0,0,.6);
+    }
+    .lane { position: relative; display: flex; }
+    .lane + .lane::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 2px; background: rgba(255,255,255,.35); }
+    .lane input { position: absolute; opacity: 0; pointer-events: none; }
+    .lane span {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer;
+      padding: 16px 6px 14px; white-space: nowrap; border-radius: 8px; font-weight: 900; font-size: clamp(14px, 1.6vw, 18px); letter-spacing: .04em;
+      text-transform: uppercase; color: rgba(255,255,255,.82); text-align: center;
+      transition: background .2s, color .2s;
+    }
+    .lane span svg { width: 26px; height: 26px; transition: transform .3s var(--ease-out); }
+    .lane:hover span { color: #fff; }
+    .lane input:checked + span { background: #fff; color: var(--sign); }
+    .lane input:checked + span svg { transform: translateY(3px); }
+    .lane input:focus-visible + span { outline: 3px solid var(--hazard); outline-offset: -3px; }
+
+    .menu { border-top: 3px solid var(--asphalt); }
+    .row {
+      display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) auto; gap: 12px 40px; align-items: end;
+      padding: 30px 0 26px; border-bottom: 1px solid #c5ccc6;
+    }
+    .row h3 { margin: 0; font-weight: 900; font-size: clamp(28px, 3.4vw, 44px); line-height: 1; }
+    .row .note { margin: 8px 0 0; font-size: 15px; color: var(--salt-ink); font-weight: 600; }
+    .row ul { margin: 0; padding: 0; list-style: none; color: var(--salt-ink); font-size: 16px; line-height: 1.45; }
+    .row li { display: flex; gap: 8px; padding: 2px 0; }
+    .row li svg { width: 14px; height: 14px; margin-top: 5px; color: var(--sign); flex: none; }
+    .price { text-align: right; line-height: .85; }
+    .price small { display: block; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--salt-ink); margin-bottom: 6px; }
+    .price b { font-weight: 900; font-size: clamp(54px, 7vw, 92px); letter-spacing: -.03em; color: var(--asphalt); display: inline-block; }
+    .price b.flip { animation: flip .45s var(--ease-out); }
+    @keyframes flip { from { transform: translateY(14px); opacity: 0; filter: blur(4px); } }
+    .row.lead .price b { color: var(--sign); font-size: clamp(64px, 9vw, 124px); }
+    .row.lead h3 { font-size: clamp(34px, 4.6vw, 60px); }
+    .prices .after { margin-top: 22px; color: var(--salt-ink); font-size: 15px; }
+
+    /* Builder: add-on keys light amber when armed; message composes live. */
+    .builder { background: var(--asphalt); }
+    .builder .intro { color: var(--fog); }
+    .builder-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+    .keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+    .key {
+      display: flex; align-items: center; gap: 12px; text-align: left; cursor: pointer;
+      padding: 16px 16px 14px; border-radius: 10px; border: 0;
+      background: var(--asphalt-2); color: var(--salt); font: 600 16px/1.2 var(--font);
+      box-shadow: inset 0 0 0 1px var(--asphalt-line); transition: background .2s, box-shadow .2s, color .2s;
+    }
+    .key i { width: 12px; height: 12px; border-radius: 50%; background: #3d4449; flex: none; transition: background .2s, box-shadow .2s; }
+    .key[aria-pressed="true"] { background: #2d2a1c; box-shadow: inset 0 0 0 2px var(--amber); color: #fff; }
+    .key[aria-pressed="true"] i { background: var(--amber); box-shadow: inset 0 -2px 0 rgba(0,0,0,.25); }
+    .key:hover { box-shadow: inset 0 0 0 2px #5a636a; }
+    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
+    .fields label { display: block; font-weight: 800; font-size: 14px; margin-bottom: 6px; color: var(--fog); }
+    select {
+      width: 100%; appearance: none; font: 600 16px var(--font); color: var(--salt);
+      background: var(--asphalt-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b8c1bd' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;
+      border: 0; box-shadow: inset 0 0 0 1px var(--asphalt-line); border-radius: 10px; padding: 14px 40px 12px 14px;
+    }
+    select option { background: var(--asphalt-2); }
+
+    .ticket { position: sticky; top: 100px; }
+    .bubble-wrap { background: #0c0d0e; border-radius: 22px; padding: 22px 18px; box-shadow: 0 24px 60px -24px rgba(0,0,0,.8), inset 0 0 0 1px var(--asphalt-line); }
+    .to { display: flex; justify-content: space-between; font-size: 13px; color: var(--fog); font-weight: 600; margin-bottom: 14px; }
+    .bubble {
+      margin-left: auto; max-width: 92%; background: var(--sign); color: #fff; padding: 14px 16px 12px;
+      border-radius: 18px 18px 4px 18px; font-size: 16px; line-height: 1.45; white-space: pre-line;
+    }
+    .total { display: flex; align-items: baseline; justify-content: space-between; margin: 18px 4px 16px; }
+    .total span { color: var(--fog); font-weight: 600; font-size: 15px; }
+    .total b { font-weight: 900; font-size: 40px; letter-spacing: -.02em; }
+    .ticket .book { width: 100%; justify-content: center; font-size: 18px; }
+    .ticket p.fine { font-size: 15px; color: var(--fog); margin: 12px 4px 0; }
+
+    /* Winter + classics: photo-led split sections */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0; }
+    .split figure { margin: 0; min-height: 520px; position: relative; overflow: hidden; }
+    .split figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .split .copy { padding: clamp(56px, 8vw, 112px) var(--gutter); align-self: center; }
+    .winter { background: var(--salt-2); color: var(--asphalt); }
+    .winter .copy p { color: var(--salt-ink); }
+    .classics { background: var(--sign-deep); color: #fff; }
+    .classics .copy p { color: #cfe6d9; }
+    .facts { margin: 28px 0 0; padding: 0; list-style: none; display: grid; gap: 0; }
+    .facts li { display: flex; justify-content: space-between; gap: 18px; padding: 13px 0; border-top: 1px solid currentColor; font-weight: 600; }
+    .winter .facts li { border-color: #bcc4be; }
+    .classics .facts li { border-color: rgba(255,255,255,.25); }
+    .facts li b { font-weight: 900; }
+    blockquote { margin: 32px 0 0; padding: 0; font-weight: 800; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.2; max-width: 26ch; }
+    blockquote cite { display: block; margin-top: 12px; font-style: normal; font-weight: 600; font-size: 15px; color: #cfe6d9; }
+
+    /* Service area: a guide-sign assembly */
+    .towns { background: var(--asphalt); }
+    .towns .intro { color: var(--fog); }
+    .assembly { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+    .guide {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--sign); color: #fff; border-radius: 10px; padding: 18px 20px 15px;
+      box-shadow: inset 0 0 0 3px var(--sign), inset 0 0 0 5px #fff, 0 10px 24px -14px rgba(0,0,0,.9);
+      font-weight: 800; font-size: 22px; letter-spacing: .01em;
+    }
+    .reviews { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; color: #cfe6d9; font-weight: 600; }
+    .guide.county { background: #f2f4f1; color: var(--sign); box-shadow: inset 0 0 0 3px #f2f4f1, inset 0 0 0 5px var(--sign), 0 10px 24px -14px rgba(0,0,0,.9); }
+
+    /* Close */
+    .close { background: var(--amber); color: var(--asphalt); text-align: left; }
+    .close h2 { max-width: 14ch; }
+    .close .big { display: inline-block; margin: 16px 0 10px; font-weight: 900; font-size: clamp(40px, 7vw, 92px); letter-spacing: -.03em; text-decoration: none; line-height: 1; }
+    .close .big:hover { text-decoration: underline; text-decoration-thickness: 4px; }
+    .close p { font-weight: 600; max-width: 52ch; }
+    .close .dark-btn { display: inline-flex; gap: 10px; align-items: center; background: var(--asphalt); color: var(--salt); text-decoration: none; padding: 15px 22px 13px; border-radius: 10px; font-weight: 800; margin-right: 10px; margin-top: 10px; }
+    .close .dark-btn:focus-visible { outline-color: var(--asphalt); }
+
+    footer { padding: 28px var(--gutter) 110px; color: var(--fog); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; border-top: 1px solid var(--asphalt-line); }
+
+    /* Phone: book bar pinned to the bottom */
+    .split figure .tint { z-index: 1; }
+    .bar { display: none; }
+    @media (max-width: 880px) {
+      /* Phone nav: section links as a scrolling row under the logo. */
+      .top { position: relative; flex-wrap: wrap; row-gap: 10px; padding-bottom: 0; }
+      .top nav {
+        order: 3; flex: 1 0 100%; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter) 10px;
+        overflow-x: auto; scrollbar-width: none; gap: 8px;
+      }
+      .top nav a {
+        flex: none; padding: 8px 14px 6px; border-radius: 999px; background: var(--asphalt-2);
+        color: var(--salt); box-shadow: inset 0 0 0 1px var(--asphalt-line);
+      }
+      .top .book { margin-left: auto; }
+      /* Hero runs past the fold on phones: hint sits at the hero's top-right, always in view. */
+      /* Phone: keep the crop on the hood side, away from the shirt lettering. */
+      .hero img { width: 100%; object-position: 100% 50%; }
+      .scrub-hint { top: 14px; bottom: auto; right: var(--gutter); left: auto; font-size: 13px; padding: 8px 12px 6px; }
+      .builder-grid, .split { grid-template-columns: 1fr; }
+      .ticket { position: static; }
+      .split figure { min-height: 340px; }
+      .classics figure { order: -1; }
+      .row { grid-template-columns: 1fr auto; }
+      .row ul { grid-column: 1 / -1; grid-row: 2; }
+      .row .price { grid-column: 2; grid-row: 1; }
+      .bar {
+        display: flex; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(21,23,24,.96); border-top: 1px solid var(--asphalt-line);
+      }
+      .bar a { flex: 1; justify-content: center; }
+      .bar .ghost { background: var(--asphalt-2); }
+    }
+    @media (max-width: 520px) {
+      .top .book { display: none; }
+      .fields { grid-template-columns: 1fr; }
+      .keys { grid-template-columns: 1fr 1fr; }
+      .key { padding: 14px 12px 12px; font-size: 15px; }
+      .lane span { padding: 12px 14px 10px; font-size: 15px; }
+      .hero { min-height: 640px; }
+      .scrub-hint { right: var(--gutter); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .price b.flip { animation: none; }
+      * { transition-duration: 0s !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="concept" role="note"><strong>Concept redesign</strong> by Doghouse Media for Blodgett's Car Cleaning. Not Blodgett's official website. <span class="ph">Yellow boxes</span> mark details to confirm with the owner.</div>
+
+  <!-- Inline icon set: one stroke weight throughout -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3h3l1.5 5-2 1.5a12 12 0 0 0 5.5 5.5l1.5-2 5 1.5v3a2 2 0 0 1-2 2A17 17 0 0 1 4.5 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V4M5 10.5L12 3.5l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v17M5 13.5l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M3 12h17M13.5 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6.5 6.5 0 0 1-6.5 6.5h-.8A6 6 0 0 1 6 18.3L3.6 14a1.5 1.5 0 0 1 2.5-1.6L9 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <header class="top">
+    <a class="plate" href="#top" aria-label="Blodgett's Car Cleaning, home"><b>BLODGETT'S</b><span>Car Cleaning</span></a>
+    <nav aria-label="Sections">
+      <a href="#prices">Prices</a>
+      <a href="#build">Add-ons</a>
+      <a href="#classics">Classics</a>
+      <a href="#towns">Towns</a>
+    </nav>
+    <a class="book" href="sms:+18029993521"><svg class="icon"><use href="#i-text"/></svg>Text to book</a>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-h" style="padding:0">
+      <img class="ink" src="https://images.unsplash.com/photo-1780558852670-3f49298ecc1f?w=1800&q=72&auto=format" alt="A detailer machine-polishing the hood of a car">
+      <div class="tint" aria-hidden="true"></div>
+      <canvas id="salt" aria-hidden="true"></canvas>
+      <canvas id="gloss" aria-hidden="true"></canvas>
+      <div class="hero-copy">
+        <h1 id="hero-h">Bring back the paint under the salt.</h1>
+        <p class="lede">Mobile interior and exterior detailing, done in your driveway or at work, anywhere from Hinesburg to Barre.</p>
+        <div class="ctas">
+          <a class="book" href="sms:+18029993521"><svg class="icon"><use href="#i-text"/></svg>Text Galen to book</a>
+          <a class="ghost" href="#prices">See prices</a>
+        </div>
+      </div>
+      <div class="scrub-hint" id="hint"><svg class="icon"><use href="#i-hand"/></svg>Drag across the hood to clean it <output id="pct" class="tab">0%</output></div>
+    </section>
+
+    <section class="prices" id="prices" aria-labelledby="prices-h">
+      <h2 id="prices-h">Pick your vehicle. See the price.</h2>
+      <p class="intro">Starting prices for every package. Bigger vehicles take longer, so they cost a little more.</p>
+
+      <fieldset class="lanes" id="lanes">
+        <legend>Your vehicle</legend>
+        <div class="gantry">
+          <label class="lane"><input type="radio" name="size" value="0" checked><span>Sedan<svg aria-hidden="true"><use href="#i-down"/></svg></span></label>
+          <label class="lane"><input type="radio" name="size" value="1"><span>Crossover<svg aria-hidden="true"><use href="#i-down"/></svg></span></label>
+          <label class="lane"><input type="radio" name="size" value="2"><span>SUV/Truck<svg aria-hidden="true"><use href="#i-down"/></svg></span></label>
+        </div>
+      </fieldset>
+
+      <div class="menu">
+        <article class="row lead">
+          <div><h3>In &amp; Out</h3><p class="note">The most popular package, at a combo discount.</p></div>
+          <ul>
+            <li><svg><use href="#i-check"/></svg>Everything in Interior and Exterior</li>
+            <li><svg><use href="#i-check"/></svg>Combine with any add-on</li>
+            <li><svg><use href="#i-check"/></svg>Ready for spring, a summer road trip, or winter</li>
+          </ul>
+          <div class="price"><small>from</small><b class="tab" data-pkg="inout">$269</b></div>
+        </article>
+        <article class="row">
+          <div><h3>Interior</h3><p class="note">Salt, pet hair, spills, smells.</p></div>
+          <ul>
+            <li><svg><use href="#i-check"/></svg>Deodorizing enzyme carpet treatment</li>
+            <li><svg><use href="#i-check"/></svg>Debris removal, vinyl and plastic dressing</li>
+            <li><svg><use href="#i-check"/></svg>Windows</li>
+          </ul>
+          <div class="price"><small>from</small><b class="tab" data-pkg="interior">$169</b></div>
+        </article>
+        <article class="row">
+          <div><h3>Exterior</h3><p class="note">Safe hand wash and protection.</p></div>
+          <ul>
+            <li><svg><use href="#i-check"/></svg>Hand wash</li>
+            <li><svg><use href="#i-check"/></svg>Rims and wheels cleaned and shined</li>
+            <li><svg><use href="#i-check"/></svg>Exterior protectant applied</li>
+          </ul>
+          <div class="price"><small>from</small><b class="tab" data-pkg="exterior">$139</b></div>
+        </article>
+      </div>
+      <p class="after"><span class="ph">Prices taken from your current homepage. Your Exterior and In &amp; Out pages show different numbers, so we'd confirm these together.</span></p>
+    </section>
+
+    <section class="builder" id="build" aria-labelledby="build-h">
+      <h2 id="build-h">Build your text. Send it to Galen.</h2>
+      <p class="intro">Tap the extras you want. The message writes itself, so booking takes one text instead of a phone call.</p>
+      <div class="builder-grid">
+        <div>
+          <div class="keys" id="keys">
+            <button class="key" type="button" aria-pressed="false" data-addon="pet hair removal"><i></i>Pet hair removal</button>
+            <button class="key" type="button" aria-pressed="false" data-addon="shampooing"><i></i>Shampooing</button>
+            <button class="key" type="button" aria-pressed="false" data-addon="leather treatment"><i></i>Leather treatment</button>
+            <button class="key" type="button" aria-pressed="false" data-addon="odor treatment"><i></i>Odor treatment</button>
+            <button class="key" type="button" aria-pressed="false" data-addon="two-stage polishing"><i></i>Two-stage polishing</button>
+            <button class="key" type="button" aria-pressed="false" data-addon="paint correction"><i></i>Paint correction</button>
+            <button class="key" type="button" aria-pressed="false" data-addon="ceramic coating"><i></i>Ceramic coating</button>
+            <button class="key" type="button" aria-pressed="false" data-addon="sealant"><i></i>Sealant</button>
+            <button class="key" type="button" aria-pressed="false" data-addon="undercoating"><i></i>Undercoating</button>
+          </div>
+          <div class="fields">
+            <div>
+              <label for="pkg">Package</label>
+              <select id="pkg">
+                <option value="inout">In &amp; Out</option>
+                <option value="interior">Interior</option>
+                <option value="exterior">Exterior</option>
+              </select>
+            </div>
+            <div>
+              <label for="town">Where's the car?</label>
+              <select id="town">
+                <option>Hinesburg</option><option>Burlington</option><option>South Burlington</option>
+                <option>Essex</option><option>Williston</option><option>Shelburne</option>
+                <option>Richmond</option><option>Barre</option><option>Somewhere else</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="ticket">
+          <div class="bubble-wrap">
+            <div class="to"><span>To: Blodgett's</span><span class="tab">(802) 999-3521</span></div>
+            <p class="bubble" id="msg" aria-live="polite"></p>
+            <div class="total"><span>Starting price</span><b class="tab" id="total">$269</b></div>
+            <a class="book" id="send" href="sms:+18029993521"><svg class="icon"><use href="#i-text"/></svg>Send this text</a>
+            <p class="fine">Add-ons are quoted when Galen replies. <span class="ph">confirm add-on pricing</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="split winter" aria-labelledby="winter-h">
+      <figure><img class="ink" loading="lazy" src="https://images.unsplash.com/photo-1609603753410-f67206a64e80?w=1200&q=70&auto=format" alt="The front of a car crusted with snow and slush, headlight on, in falling sleet"><div class="tint" aria-hidden="true"></div></figure>
+      <div class="copy">
+        <h2 id="winter-h">Vermont winters are the job.</h2>
+        <p>Road salt eats paint and gets ground into carpets. Interior work removes salt and winter residue with safe products and no harsh chemicals, and deep steam and extraction cleaning is there when a car needs more. Sealant, ceramic coating and undercoating protect it before the plows come out.</p>
+        <ul class="facts">
+          <li>Salt and winter residue removal <b>Interior</b></li>
+          <li>Undercoating and sealant <b>Add-on</b></li>
+          <li>Steam and extraction, paint decontamination <b>Add-on</b></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="split classics" id="classics" aria-labelledby="classics-h">
+      <div class="copy">
+        <h2 id="classics-h">Twenty years on paint, old and new.</h2>
+        <p>Galen has spent over twenty years in exterior reconditioning and protection, on modern clear coats and classic paints, including single-stage lacquer. From family SUVs to vintage classics, the car gets careful, by-hand work.</p>
+        <ul class="facts">
+          <li>Single-stage lacquer <b>Yes</b></li>
+          <li>Classic restoration <b>On request</b></li>
+          <li>Leather cleaning and conditioning <b>Yes</b></li>
+        </ul>
+        <blockquote>"Treat every vehicle with the same precision and respect you would give your own."<cite>Galen Blodgett, founder</cite></blockquote>
+        <p class="reviews">Customer reviews <span class="ph">add real Google and Facebook reviews with Galen's OK</span></p>
+      </div>
+      <figure><img class="ink" loading="lazy" src="https://images.unsplash.com/photo-1771491237218-cbd4a707497e?w=1200&q=70&auto=format" alt="A detailer brushing foam off the dashboard of a classic car with wood trim"><div class="tint" aria-hidden="true"></div></figure>
+    </section>
+
+    <section class="towns" id="towns" aria-labelledby="towns-h">
+      <h2 id="towns-h">We come to you.</h2>
+      <p class="intro">Your driveway or your workplace, across Chittenden County, Washington County and beyond. Don't see your town? Text anyway.</p>
+      <div class="assembly">
+        <div class="guide county">Chittenden County</div>
+        <div class="guide county">Washington County</div>
+        <div class="guide">Hinesburg</div>
+        <div class="guide">Burlington</div>
+        <div class="guide">South Burlington</div>
+        <div class="guide">Essex</div>
+        <div class="guide">Williston</div>
+        <div class="guide">Shelburne</div>
+        <div class="guide">Richmond</div>
+        <div class="guide">Barre</div>
+      </div>
+    </section>
+
+    <section class="close" aria-labelledby="close-h">
+      <h2 id="close-h">Text to book. Galen will get back to you.</h2>
+      <a class="big tab" href="sms:+18029993521">(802) 999-3521</a>
+      <p>Call or text. Or email <a href="mailto:blodgettscarcleaning@gmail.com">blodgettscarcleaning@gmail.com</a>. Hours: <span class="ph">confirm</span></p>
+      <a class="dark-btn" href="tel:+18029993521"><svg class="icon"><use href="#i-phone"/></svg>Call</a>
+      <a class="dark-btn" href="#prices">Back to prices</a>
+    </section>
+  </main>
+
+  <footer>
+    <span>Concept design and code by Doghouse Media. Blodgett's Car Cleaning's name, prices and details belong to the business.</span>
+    <span>Photos: Unsplash (free license), not Blodgett's own work.</span>
+  </footer>
+
+  <nav class="bar" aria-label="Quick booking">
+    <a class="book" href="sms:+18029993521"><svg class="icon"><use href="#i-text"/></svg>Text</a>
+    <a class="ghost" href="tel:+18029993521"><svg class="icon"><use href="#i-phone"/></svg>Call</a>
+  </nav>
+
+  <script>
+  // ---- Prices: one vehicle control reprices the whole page ----
+  const PRICES = { inout: [269, 299, 349], interior: [169, 189, 219], exterior: [139, 149, 169] };
+  const SIZES = ['sedan', 'crossover', 'SUV/truck'];
+  let size = 0;
+
+  function reprice() {
+    document.querySelectorAll('[data-pkg]').forEach(el => {
+      el.textContent = '$' + PRICES[el.dataset.pkg][size];
+      el.classList.remove('flip'); void el.offsetWidth; el.classList.add('flip');
+    });
+    compose();
+  }
+  document.getElementById('lanes').addEventListener('change', e => { size = +e.target.value; reprice(); });
+
+  // ---- Message builder: armed keys + package + town -> text ----
+  const keys = [...document.querySelectorAll('.key')];
+  keys.forEach(k => k.addEventListener('click', () => {
+    k.setAttribute('aria-pressed', k.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    compose();
+  }));
+  ['pkg', 'town'].forEach(id => document.getElementById(id).addEventListener('change', compose));
+
+  function compose() {
+    const pkg = document.getElementById('pkg');
+    const town = document.getElementById('town').value;
+    const addons = keys.filter(k => k.getAttribute('aria-pressed') === 'true').map(k => k.dataset.addon);
+    const extra = addons.length ? ', plus ' + (addons.length > 1 ? addons.slice(0, -1).join(', ') + ' and ' + addons.at(-1) : addons[0]) : '';
+    const where = town === 'Somewhere else' ? 'Where do you travel to?' : `The car is in ${town}.`;
+    const text = `Hi Galen, I'd like an ${pkg.options[pkg.selectedIndex].text} detail for my ${SIZES[size]}${extra}. ${where} When are you free?`;
+    document.getElementById('msg').textContent = text;
+    document.getElementById('total').textContent = '$' + PRICES[pkg.value][size] + (addons.length ? '+' : '');
+    document.getElementById('send').href = 'sms:+18029993521?&body=' + encodeURIComponent(text);
+  }
+  compose();
+
+  // ---- Hero: a salt crust the visitor scrubs off ----
+  (function salt() {
+    const canvas = document.getElementById('salt');
+    const ctx = canvas.getContext('2d');
+    const hint = document.getElementById('hint'), pct = document.getElementById('pct');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w, h, dpr, total = 0;
+
+    // Seeded random so the crust looks the same on every visit.
+    let seed = 7;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+    function paint() {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+      seed = 7;
+
+      // Salt is a dried film ON the paint: a translucent chalky haze with a splash edge,
+      // tide-line rings where slush dried, and grime streaks. It starts below the buttons
+      // and climbs higher on the right, away from the text column.
+      const ctas = document.querySelector('.hero .ctas').getBoundingClientRect();
+      const top = canvas.getBoundingClientRect().top;
+      // Wide screens: the polisher pad sits right of the text, so the line stays low and flat under it.
+      const wide = w >= 900;
+      const base = Math.min(h - 70, Math.max(h * (wide ? 0.82 : 0.62), ctas.bottom - top + 48));
+      const rise = wide ? 0 : h * 0.42;
+      const edge = x => base - Math.max(0, x / w - .42) * rise + Math.sin(x / 70) * 10 + Math.sin(x / 19) * 4;
+
+      // 1. Film shape on an offscreen mask.
+      const layer = () => { const c = document.createElement('canvas'); c.width = canvas.width; c.height = canvas.height;
+        const k = c.getContext('2d'); k.setTransform(dpr, 0, 0, dpr, 0, 0); return [c, k]; };
+      const [off, o] = layer(); o.fillStyle = '#fff';
+      o.beginPath(); o.moveTo(0, h);
+      for (let x = 0; x <= w + 12; x += 12) o.lineTo(x, edge(x) + (rnd() - .5) * 8);
+      o.lineTo(w, h); o.closePath(); o.fill();
+
+      // 2. Translucent chalk haze: the paint reads through it.
+      ctx.filter = 'blur(1.2px)'; ctx.globalAlpha = .3; ctx.drawImage(off, 0, 0, w, h); ctx.globalAlpha = 1; ctx.filter = 'none';
+
+      // 3. Detail drawn at full strength on its own layer, then masked to the film.
+      const [det, d] = layer();
+      d.filter = 'blur(.7px)';
+      for (let i = 0; i < w / 34; i++) {           // tide-line rings where slush dried: chalky fill, faint broken rim
+        const x = rnd() * w, y = edge(x) + 30 + rnd() * (h - edge(x)), rx = 22 + rnd() * 60, ry = rx * (.3 + rnd() * .25), rot = (rnd() - .5) * .4;
+        d.fillStyle = 'rgba(240,243,238,.09)'; d.beginPath(); d.ellipse(x, y, rx, ry, rot, 0, 7); d.fill();
+        const a0 = rnd() * 6.3;
+        d.strokeStyle = `rgba(255,255,255,${.3 + rnd() * .2})`; d.lineWidth = 1 + rnd() * .8;
+        d.beginPath(); d.ellipse(x, y, rx, ry, rot, a0, a0 + 2.5 + rnd() * 2.5); d.stroke();
+      }
+      d.filter = 'none';
+      for (let i = 0; i < w / 30; i++) {           // faint grime runs
+        let x = rnd() * w, y = edge(x) + 10 + rnd() * 60;
+        d.strokeStyle = `rgba(150,158,150,${.12 + rnd() * .12})`; d.lineWidth = 2 + rnd() * 5; d.lineCap = 'round';
+        d.beginPath(); d.moveTo(x, y);
+        for (let k = 0, len = 20 + rnd() * 90; k < len; k += 8) { x += (rnd() - .5) * 4; d.lineTo(x, y + k); }
+        d.stroke();
+      }
+      for (let i = 0; i < w * 1.2; i++) {          // fine salt crystals
+        d.fillStyle = `rgba(255,255,255,${.3 + rnd() * .5})`;
+        d.fillRect(rnd() * w, rnd() * h, rnd() * 2 + .5, rnd() * 2 + .5);
+      }
+      d.globalCompositeOperation = 'destination-in'; d.setTransform(1, 0, 0, 1, 0, 0); d.drawImage(off, 0, 0);
+      ctx.drawImage(det, 0, 0, w, h);
+
+      // 4. Pale dried-splash edge: salt concentrates where the splash dried, plus flecks thrown past it.
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      for (let pass = 0; pass < 2; pass++) {
+        ctx.strokeStyle = pass ? 'rgba(250,251,248,.75)' : 'rgba(236,239,233,.35)';
+        ctx.lineWidth = pass ? 2.2 : 9;
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 8) ctx[x ? 'lineTo' : 'moveTo'](x, edge(x) + 3 + (rnd() - .5) * (pass ? 3 : 6));
+        ctx.stroke();
+      }
+      for (let i = 0; i < w * .5; i++) {
+        const x = rnd() * w, lift = 4 + Math.pow(rnd(), 2.2) * 40, r = .5 + Math.pow(rnd(), 3) * 3.2;
+        ctx.fillStyle = `rgba(244,246,241,${.35 + (1 - lift / 44) * .55})`;
+        ctx.beginPath(); ctx.ellipse(x, edge(x) - lift, r, r * (.6 + rnd() * .5), rnd() * 3, 0, 7); ctx.fill();
+      }
+      gloss.width = canvas.width; gloss.height = canvas.height; gctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      paint.base = base;
+      total = count();
+    }
+
+    // Share of the crust still on the car, sampled on a coarse grid.
+    function count() {
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let n = 0;
+      for (let i = 3; i < data.length; i += 4 * 97) if (data[i] > 40) n++;
+      return n;
+    }
+    function report() {
+      if (!total) return;
+      const left = count();
+      pct.textContent = Math.round((1 - left / total) * 100) + '%';
+    }
+
+    function scrub(x, y, r = 46) {
+      ctx.globalCompositeOperation = 'destination-out';
+      const g = ctx.createRadialGradient(x, y, r * .62, x, y, r);
+      g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+      ctx.globalCompositeOperation = 'source-over';
+      path.push([x, y, r]);
+    }
+    // Gloss coming back: a specular streak along the cleaned path, offset toward the light.
+    function shine() {
+      if (path.length < 3) { path = []; return; }
+      const r = path[0][2];
+      gctx.lineCap = 'round'; gctx.lineJoin = 'round';
+      [[r * .42, 'rgba(255,255,255,.10)', 'blur(6px)'], [r * .12, 'rgba(255,255,255,.24)', 'blur(2px)']].forEach(([lw, c, f]) => {
+        gctx.filter = f; gctx.strokeStyle = c; gctx.lineWidth = lw; gctx.beginPath();
+        path.forEach(([x, y], i) => gctx[i ? 'lineTo' : 'moveTo'](x, y - r * .28));
+        gctx.stroke();
+      });
+      gctx.filter = 'none'; path = [];
+    }
+    let path = [];
+    const gloss = document.getElementById('gloss'), gctx = gloss.getContext('2d');
+
+    let down = false, last = null;
+    const pos = e => { const b = canvas.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+    canvas.addEventListener('pointerdown', e => { down = true; last = pos(e); scrub(...last); });
+    canvas.addEventListener('pointermove', e => {
+      if (!down && e.pointerType !== 'mouse') return;
+      if (e.pointerType === 'mouse' && !down && !(e.buttons & 1)) { last = null; return; }
+      const p = pos(e);
+      if (last) { const dx = p[0] - last[0], dy = p[1] - last[1], steps = Math.ceil(Math.hypot(dx, dy) / 10);
+        for (let i = 1; i <= steps; i++) scrub(last[0] + dx * i / steps, last[1] + dy * i / steps); }
+      last = p;
+    });
+    addEventListener('pointerup', () => { if (down) { report(); shine(); } down = false; last = null; });
+
+    // One demonstration swipe on load, so the idea reads without touching.
+    function demo() {
+      if (reduce) return;
+      // Keep the stripe inside the part of the hero the visitor can see (phones: above the fixed bar).
+      const bar = document.querySelector('.bar');
+      const barH = bar && getComputedStyle(bar).display !== 'none' ? bar.offsetHeight : 0;
+      const visible = innerHeight - canvas.getBoundingClientRect().top - barH;
+      const y0 = Math.max(paint.base + 30, Math.min(h * 0.86, visible - 46));
+      const x0 = w * (w < 600 ? .12 : .5), x1 = w * .96, t0 = performance.now(), dur = 1100;
+      const at = e => [x0 + (x1 - x0) * e, y0 - Math.sin(e * Math.PI) * h * 0.06];
+      let prev = 0;
+      (function step(t) {
+        const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        // Fill every gap between frames so the swipe reads as one stroke.
+        for (let s = prev; s <= e; s += 0.004) scrub(...at(s), 54);
+        prev = e;
+        if (k < 1) requestAnimationFrame(step); else { report(); shine(); }
+      })(t0);
+    }
+
+    paint();
+    setTimeout(demo, 700);
+    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { paint(); pct.textContent = '0%'; }, 200); });
+  })();
+  </script>
+</body>
+</html>
