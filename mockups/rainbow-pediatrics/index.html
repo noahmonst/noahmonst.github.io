@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Pitch mockup: keep out of search results. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Rainbow Pediatrics | Redesign concept</title>
+  <meta name="description" content="Redesign concept for Rainbow Pediatrics, pediatric primary care in Middlebury, Vermont. Made by Doghouse Media.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Overpass:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* Wayfinding world: an enamel sign wall. Each route owns one band of the rainbow; color always means "this way to X". */
+    :root {
+      --wall: #f6f2ea;
+      --wall-2: #ece6da;
+      --ink: #14213a;
+      --ink-2: #3a4560;
+      --red: #b8231a;     /* Sick today: their existing red, darkened for AA on white text */
+      --amber: #f2b33d;   /* New families (dark text on it) */
+      --green: #1d6b46;   /* Current patients */
+      --blue: #1d4f91;    /* Visit */
+      --violet: #5a3a8c;  /* Schools */
+      --sign: "Overpass", "Segoe UI", sans-serif;
+      --text: "Atkinson Hyperlegible", "Segoe UI", sans-serif;
+      --r: 10px;
+      --ease: cubic-bezier(.16, 1, .3, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+    body { margin: 0; background: var(--wall); color: var(--ink); font: 400 1.0625rem/1.6 var(--text); -webkit-font-smoothing: antialiased; }
+    ::selection { background: var(--amber); color: var(--ink); }
+    a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+    .board :focus-visible, .route :focus-visible, footer :focus-visible, .concept :focus-visible { outline-color: var(--amber); }
+    html { scrollbar-color: var(--ink-2) var(--wall-2); }
+    img, svg { display: block; }
+    .wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
+    .num { font-variant-numeric: tabular-nums; }
+    h1, h2, h3 { font-family: var(--sign); line-height: 1.02; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+    p { margin: 0 0 1em; max-width: 66ch; }
+
+    .ph {
+      background: #fff6c8; color: #3b3000; border: 1.5px dashed #6b5a00;
+      padding: 1px 6px; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+      font: 700 max(.82em, 13px)/1.5 var(--text); letter-spacing: 0; text-transform: none;
+    }
+
+    /* Concept label: always visible */
+    .concept { position: sticky; top: 0; z-index: 30; background: var(--ink); color: #fff; font-size: .875rem; padding: 8px 20px; text-align: center; }
+    .concept .ph { color: #3b3000; }
+    .c-short { display: none; }
+    @media (max-width: 640px) { .c-long { display: none; } .c-short { display: inline; } }
+
+    /* Header */
+    .mast { background: var(--wall); border-bottom: 1px solid #d8d0c0; }
+    .mast .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .bands { display: grid; grid-template-columns: repeat(5, 7px); gap: 3px; height: 38px; }
+    .bands i { display: block; border-radius: 2px; }
+    .bands i:nth-child(1) { background: var(--red); } .bands i:nth-child(2) { background: var(--amber); } .bands i:nth-child(3) { background: var(--green); } .bands i:nth-child(4) { background: var(--blue); } .bands i:nth-child(5) { background: var(--violet); }
+    .brand b { font: 900 1.45rem/1 var(--sign); letter-spacing: -0.02em; display: block; }
+    .brand small { font: 600 .8rem/1.2 var(--sign); color: var(--ink-2); display: block; margin-top: 3px; }
+    .nav { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+    .nav a { display: block; padding: 8px 12px; border-radius: 6px; text-decoration: none; font: 700 .95rem/1 var(--sign); }
+    .nav a:hover { background: var(--wall-2); }
+    .call-top { display: inline-flex; align-items: center; gap: 8px; background: var(--red); color: #fff; text-decoration: none; padding: 11px 16px; border-radius: 8px; font: 800 1rem/1 var(--sign); white-space: nowrap; }
+    .call-top:hover { background: #9c1c14; }
+    @media (max-width: 1020px) { .nav { display: none; } }
+    @media (max-width: 560px) { .call-top { display: none; } }
+
+    /* Lobby directory */
+    .lobby { padding: 56px 0 72px; }
+    .lobby-grid { display: grid; grid-template-columns: 1fr 1.25fr; column-gap: 56px; align-items: start; }
+    .lobby-grid .board { grid-column: 2; grid-row: 1 / span 2; }
+    .lobby-grid .facts { grid-column: 1; }
+    .lobby h1 { font-size: clamp(2.6rem, 5.6vw, 4.6rem); font-weight: 900; }
+    .lobby .lede { font-size: 1.2rem; color: var(--ink-2); margin-top: 22px; }
+    .facts { list-style: none; padding: 0; margin: 28px 0 0; border-top: 2px solid var(--ink); }
+    .facts li { padding: 10px 0; border-bottom: 1px solid #cfc6b4; font-weight: 700; }
+
+    .board { background: var(--ink); border-radius: 16px; padding: 14px; box-shadow: 0 24px 48px -28px rgba(0, 0, 0, .35); }
+    .board-head { display: flex; justify-content: space-between; align-items: baseline; color: #c9d0e0; font: 700 .9rem/1 var(--sign); padding: 6px 8px 14px; }
+    .plates { display: grid; gap: 8px; }
+    .plate { --c: var(--blue); --fg: #fff; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; background: var(--c); color: var(--fg); text-decoration: none; border-radius: var(--r); padding: 16px 18px; transition: box-shadow .35s var(--ease); }
+    .plate strong { display: block; font: 800 1.35rem/1.1 var(--sign); letter-spacing: -0.01em; }
+    .plate span { display: block; font-size: .95rem; margin-top: 4px; opacity: .92; }
+    .plate .arr { transition: transform .45s var(--ease); }
+    .plate:is(:hover, :focus-visible) { box-shadow: inset 0 -6px 0 rgb(0 0 0 / .22); }
+    .plate:is(:hover, :focus-visible) .arr { transform: translateX(6px); }
+    .plate.red { --c: var(--red); padding: 24px 22px; }
+    .plate.red strong { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+    .plate.red .phone { display: inline-block; margin-top: 10px; font: 900 clamp(1.5rem, 3vw, 1.9rem)/1 var(--sign); opacity: 1; }
+    .plate.amber { --c: var(--amber); --fg: var(--ink); }
+    .plate.green { --c: var(--green); }
+    .plate.violet { --c: var(--violet); }
+    .plate-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 900px) { .lobby-grid { grid-template-columns: 1fr; } .lobby-grid .board { grid-column: auto; grid-row: auto; margin-top: 28px; } .lobby-grid .facts { order: 3; } }
+    @media (max-width: 480px) { .board-head { flex-direction: column; gap: 4px; } .plate-row { grid-template-columns: 1fr; } .lobby { padding-top: 28px; } .lobby h1 { font-size: 2.2rem; } .lobby .lede { font-size: 1.05rem; margin-top: 14px; } .lobby-grid .board { margin-top: 20px; } }
+
+    /* Destination sections: a full-width route bar marks each one */
+    .dest { padding: 0 0 80px; }
+    .route { --c: var(--blue); --fg: #fff; background: var(--c); color: var(--fg); margin-bottom: 44px; }
+    .route .wrap { display: flex; align-items: center; gap: 16px; padding-block: 18px; }
+    .route h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); font-weight: 900; }
+    .route svg { flex: none; }
+    .route.red { --c: var(--red); } .route.amber { --c: var(--amber); --fg: var(--ink); } .route.green { --c: var(--green); } .route.violet { --c: var(--violet); }
+    .two { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: start; }
+    @media (max-width: 860px) { .two { grid-template-columns: 1fr; gap: 36px; } }
+    .big-p { font-size: 1.25rem; line-height: 1.5; }
+
+    /* Steps: three sign plates read left to right, linked by arrows */
+    .steps { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; counter-reset: s; }
+    .steps li { position: relative; padding: 18px 28px 18px 0; border-top: 4px solid var(--ink); }
+    .steps li + li { padding-left: 28px; }
+    .steps li + li::before { content: ""; position: absolute; left: -4px; top: -18px; width: 32px; height: 32px; background: var(--wall) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6' fill='none' stroke='%2314213a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 26px no-repeat; }
+    .steps b { display: block; font: 800 1.2rem/1.15 var(--sign); margin-bottom: 6px; }
+    .steps li:first-child b { color: var(--red); }
+    @media (max-width: 720px) { .steps { grid-template-columns: 1fr; } .steps li, .steps li + li { padding: 16px 0 16px 0; } .steps li + li::before { left: auto; right: 0; rotate: 90deg; } }
+
+    .tests { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 14px 0 0; }
+    .tests li { font: 800 1.15rem/1 var(--sign); padding: 12px 16px; border-radius: 4px; background: var(--ink); color: #fff; }
+    .panel { background: #fff; border: 1px solid #ddd5c6; border-radius: 14px; padding: 26px; }
+    .panel h3 { font-size: 1.4rem; margin-bottom: 10px; }
+    .panel + .panel { margin-top: 16px; }
+    .after-hours { background: var(--ink); color: #fff; border: 0; }
+    .after-hours a { color: #fff; font-weight: 700; }
+
+    /* Providers: name plates, no photos */
+    .providers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; margin-top: 18px; border-top: 2px solid var(--ink); }
+    .prov { padding: 16px 16px 16px 0; border-bottom: 1px solid #cfc6b4; }
+    .prov:nth-child(odd) { border-right: 1px solid #cfc6b4; }
+    .prov:nth-child(even) { padding-left: 18px; }
+    .prov b { display: block; font: 800 1.15rem/1.2 var(--sign); }
+    .prov span { color: var(--ink-2); font-size: .95rem; }
+    @media (max-width: 520px) { .providers { grid-template-columns: 1fr; } .prov:nth-child(odd) { border-right: 0; } .prov:nth-child(even) { padding-left: 0; } }
+
+    .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    .checks li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; }
+    .checks svg { translate: 0 4px; }
+
+    /* Demo form */
+    form { display: grid; gap: 14px; }
+    label { font: 700 .95rem/1.2 var(--sign); display: grid; gap: 6px; }
+    input, select { font: 400 1.05rem/1.3 var(--text); color: var(--ink); padding: 12px 14px; border: 2px solid #8a8473; border-radius: 8px; background: #fff; caret-color: var(--red); }
+    input:focus-visible, select:focus-visible { border-color: var(--ink); }
+    input[aria-invalid="true"] { border-color: var(--red); }
+    .err { color: var(--red); font: 700 .9rem/1.3 var(--text); min-height: 1.2em; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--ink); color: #fff; border: 0; border-radius: 8px; padding: 14px 20px; font: 800 1.05rem/1 var(--sign); cursor: pointer; text-decoration: none; transition: background .3s var(--ease); }
+    .btn:hover { background: #26375c; }
+    .btn.green { background: var(--green); } .btn.green:hover { background: #155236; }
+    .btn[disabled] { opacity: .55; cursor: not-allowed; }
+    .sent { background: #e8f3ec; border: 2px solid var(--green); border-radius: 8px; padding: 14px; font-weight: 700; }
+    .small { font-size: .9rem; color: var(--ink-2); }
+
+    /* Portal sign */
+    .portal { display: grid; grid-template-columns: auto 1fr auto; gap: 22px; align-items: center; background: var(--green); color: #fff; border-radius: 14px; padding: 26px 28px; text-decoration: none; transition: box-shadow .35s var(--ease); }
+    .portal:is(:hover, :focus-visible) { box-shadow: inset 0 -6px 0 rgb(0 0 0 / .22); }
+    .portal strong { font: 900 clamp(1.5rem, 3vw, 2.1rem)/1.05 var(--sign); display: block; }
+    @media (max-width: 560px) { .portal { grid-template-columns: 1fr auto; } .portal > svg:first-child { display: none; } }
+    .res { columns: 2; column-gap: 32px; list-style: none; padding: 0; margin: 12px 0 0; }
+    .res li { break-inside: avoid; padding: 9px 0; border-bottom: 1px solid #d8d0c0; }
+    .res a { font-weight: 700; }
+
+    /* Hours: a timetable */
+    .hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    .hours th, .hours td { text-align: left; padding: 14px 0; border-bottom: 1px solid #cfc6b4; vertical-align: top; }
+    .hours th { font: 800 1.1rem/1.3 var(--sign); width: 42%; }
+    .hours td { font-size: 1.1rem; }
+    .today-row th, .today-row td { color: var(--blue); }
+    .today-row th::after { content: " · today"; font-weight: 600; }
+    .addr { font: 800 1.5rem/1.25 var(--sign); margin: 0 0 14px; }
+    .contact-lines { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 8px; }
+    .news { border-top: 2px solid var(--ink); margin-top: 8px; }
+    .news article { padding: 18px 0; border-bottom: 1px solid #cfc6b4; display: grid; grid-template-columns: 110px 1fr; gap: 18px; }
+    .news time { font: 800 .95rem/1.3 var(--sign); color: var(--ink-2); }
+    .news h3 { font-size: 1.25rem; margin-bottom: 6px; }
+    @media (max-width: 520px) { .news article { grid-template-columns: 1fr; gap: 4px; } .res { columns: 1; } }
+
+    footer { background: var(--ink); color: #d6dbe7; padding: 44px 0 110px; font-size: .95rem; }
+    footer .wrap { display: grid; gap: 10px; }
+    footer a { color: #fff; }
+
+    /* Phone call bar */
+    .callbar { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40; display: none; align-items: center; justify-content: space-between; gap: 12px; background: var(--red); color: #fff; text-decoration: none; border-radius: 12px; padding: 14px 18px; box-shadow: 0 14px 28px -12px rgba(0,0,0,.4); }
+    .callbar strong { font: 900 1.2rem/1 var(--sign); }
+    .callbar span { font-size: .85rem; display: block; margin-top: 3px; }
+    @media (max-width: 760px) { .callbar { display: flex; } }
+  </style>
+</head>
+<body>
+  <!-- Authored icon set: one 2.5px stroke, round caps. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3c0 1-.8 1.8-1.8 1.8A16.7 16.7 0 0 1 4.8 5.3c0-1 .8-1.8 1.8-1.8z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div class="concept" role="note"><span class="c-long"><strong>Concept redesign</strong> by Doghouse Media for Rainbow Pediatrics. Not Rainbow Pediatrics' official website. <span class="ph">Dashed boxes</span> mark details to confirm with the office.</span><span class="c-short"><strong>Concept</strong> by Doghouse Media · not Rainbow Pediatrics' official site</span></div>
+
+  <header class="mast">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Rainbow Pediatrics, top of page">
+        <span class="bands" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span><b>Rainbow Pediatrics</b><small>Middlebury, Vermont · ages 0 to 24</small></span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="#sick">Sick today</a></li>
+          <li><a href="#new">New families</a></li>
+          <li><a href="#patients">Patients</a></li>
+          <li><a href="#visit">Hours &amp; directions</a></li>
+          <li><a href="#schools">Schools</a></li>
+        </ul>
+      </nav>
+      <a class="call-top" href="tel:+18023881338"><svg width="20" height="20" aria-hidden="true"><use href="#i-phone"/></svg><span class="num">(802) 388-1338</span></a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="lobby" aria-labelledby="h1">
+      <div class="wrap lobby-grid">
+        <div>
+          <h1 id="h1">Partners in your child's health.</h1>
+          <p class="lede">A close-knit pediatric practice on Court Street caring for kids from birth to 24, medical and behavioral health under one roof. When you call, a person answers.</p>
+        </div>
+        <ul class="facts">
+            <li>Same-day sick visits, in the office or by telemedicine</li>
+            <li>Saturday morning clinic for sick and well visits</li>
+            <li>A provider on call every night and weekend</li>
+            <li>Recognized Patient Centered Medical Home (NCQA)</li>
+        </ul>
+
+        <nav class="board" aria-label="Where do you need to go?">
+          <div class="board-head"><span>Where do you need to go?</span><span id="status"></span></div>
+          <div class="plates">
+            <a class="plate red" href="#sick">
+              <div><strong>Sick this morning? Call at 8am.</strong><span>We'll tell you today's same-day openings.</span><span class="phone num">(802) 388-1338</span></div>
+              <svg class="arr" width="34" height="34" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <div class="plate-row">
+              <a class="plate amber" href="#new"><div><strong>New to Rainbow</strong><span>Expecting, moving, switching</span></div><svg class="arr" width="26" height="26" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="plate green" href="#patients"><div><strong>Patient portal</strong><span>Refills, records, billing</span></div><svg class="arr" width="26" height="26" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+            <div class="plate-row">
+              <a class="plate" href="#visit"><div><strong>Hours &amp; directions</strong><span>99 Court St, Suite 1</span></div><svg class="arr" width="26" height="26" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="plate violet" href="#schools"><div><strong>School staff</strong><span>Forms and contacts</span></div><svg class="arr" width="26" height="26" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Sick today -->
+    <section class="dest" id="sick" aria-labelledby="h-sick">
+      <div class="route red"><div class="wrap"><svg width="40" height="40" aria-hidden="true"><use href="#i-phone"/></svg><h2 id="h-sick">Sick today</h2></div></div>
+      <div class="wrap two">
+        <div>
+          <p class="big-p">Kids go from fine to miserable overnight. Before heading to Express Care, call us first. We've always offered same-day appointments.</p>
+          <ol class="steps">
+            <li><b>Call at 8am</b>(802) 388-1338. A person picks up.</li>
+            <li><b>Hear today's openings</b>We'll tell you what same-day times we have.</li>
+            <li><b>Come in or connect</b>See us on Court Street, or by telemedicine.</li>
+          </ol>
+          <h3 style="font-size:1.3rem;margin-top:40px">Tested here, results during the visit</h3>
+          <ul class="tests"><li>Flu</li><li>Covid</li><li>RSV</li><li>Strep</li></ul>
+          <p class="small" style="margin-top:14px">We don't offer walk-in hours. Please call to book, even for the same day.</p>
+        </div>
+        <div>
+          <div class="panel after-hours">
+            <h3>Nights and weekends</h3>
+            <p>A provider is always on call. Call the same number, <a class="num" href="tel:+18023881338">(802) 388-1338</a>, and our answering service will reach them.</p>
+            <p style="margin:0"><span class="ph">Emergency line, e.g. "For a life-threatening emergency, call 911." Confirm wording with the office.</span></p>
+          </div>
+          <div class="panel">
+            <h3>Needs a refill?</h3>
+            <p>Call and ask for the prescription line, use the portal, or stop in. Allow 48 hours. Have ready:</p>
+            <ul class="checks">
+              <li><svg width="20" height="20" aria-hidden="true" style="color:var(--green)"><use href="#i-check"/></svg><span>Your name, and your child's name and date of birth</span></li>
+              <li><svg width="20" height="20" aria-hidden="true" style="color:var(--green)"><use href="#i-check"/></svg><span>The medicine and dose</span></li>
+              <li><svg width="20" height="20" aria-hidden="true" style="color:var(--green)"><use href="#i-check"/></svg><span>A phone number and your pharmacy</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- New families -->
+    <section class="dest" id="new" aria-labelledby="h-new">
+      <div class="route amber"><div class="wrap"><svg width="40" height="40" aria-hidden="true"><use href="#i-arrow"/></svg><h2 id="h-new">New to Rainbow</h2></div></div>
+      <div class="wrap two">
+        <div>
+          <p class="big-p">We're welcoming new patients, from newborns to young adults. Each child has a primary provider here, and we encourage you to see the same one for well visits and sick visits when the schedule allows. Every provider can see every patient, so same-day care stays easy.</p>
+          <p>We manage acute, preventive and chronic care, including asthma, depression, anxiety and ADD/ADHD. The office is on Court Street, within walking distance of all three Middlebury schools.</p>
+          <h3 style="font-size:1.3rem;margin-top:30px">Your care team</h3>
+          <div class="providers">
+            <div class="prov"><b>Tawnya Kiernan, MD, FAAP</b><span>Board-certified pediatrician, with Rainbow since 2004</span></div>
+            <div class="prov"><b>Lauren Young, MS, FNP-BC, RN</b><span>Family nurse practitioner, with Rainbow since 2010</span></div>
+            <div class="prov"><b>Angela Brisson, DNP, FNP-C</b><span>Family nurse practitioner, Addison County native</span></div>
+            <div class="prov"><b>Kara Pool-Krok-Horton, FNP-BC</b><span>Nurse practitioner focused on pediatric primary care</span></div>
+          </div>
+          <p class="small" style="margin-top:14px">Plus our nurses, care coordinator and front-desk team. <span class="ph">Full staff page with photos, if the team wants them</span></p>
+          <div class="panel" style="margin-top:28px">
+            <h3>Insurance</h3>
+            <p>We work with most plans; please check with your insurer that we're in-network. Uninsured? Ask about a payment plan. If your Medicaid has lapsed, tell us and we'll help so you aren't charged for the visit.</p>
+            <p style="margin:0" class="small">Billing questions: Lisa Ryan, <a href="tel:+18023881338" class="num">(802) 388-1338</a></p>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Ask about becoming a patient</h3>
+          <p class="small">Leave a number and the front desk will call you back to get started. <span class="ph">Demo form: nothing is sent</span></p>
+          <form id="newform" novalidate>
+            <label>Your name<input name="name" autocomplete="name" required></label>
+            <label>Phone<input name="phone" type="tel" autocomplete="tel" required inputmode="tel"></label>
+            <label>Who's the new patient?
+              <select name="who"><option>Baby on the way</option><option>Newborn or infant</option><option>Child</option><option>Teen or young adult</option></select>
+            </label>
+            <div class="err" id="err" role="alert"></div>
+            <button class="btn" type="submit">Request a call back <svg width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <p class="small" style="margin:0">Please don't include health details here. Call us for anything about your child's care.</p>
+          </form>
+          <div class="sent" id="sent" hidden>Demo only: nothing was sent. On the live site this would reach the front desk.</div>
+          <p style="margin:20px 0 0"><a href="#" onclick="return false" class="small"><span class="ph">New Patient Packet (PDF) link from the current site</span></a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Current patients -->
+    <section class="dest" id="patients" aria-labelledby="h-pat">
+      <div class="route green"><div class="wrap"><svg width="40" height="40" aria-hidden="true"><use href="#i-lock"/></svg><h2 id="h-pat">Current patients</h2></div></div>
+      <div class="wrap">
+        <a class="portal" href="https://rainbowvt.followmyhealth.com/" target="_blank" rel="noopener">
+          <svg width="44" height="44" aria-hidden="true"><use href="#i-lock"/></svg>
+          <div><strong>Open the patient portal</strong><span>Messages, records and refill requests through FollowMyHealth. Opens in a new tab.</span></div>
+          <svg width="34" height="34" aria-hidden="true"><use href="#i-out"/></svg>
+        </a>
+        <div class="two" style="margin-top:40px">
+          <div>
+            <h3 style="font-size:1.4rem">Resources for families</h3>
+            <ul class="res">
+              <li><a href="#" onclick="return false">Well child visits</a></li>
+              <li><a href="#" onclick="return false">Immunization resources</a></li>
+              <li><a href="#" onclick="return false">Parenting resources</a></li>
+              <li><a href="#" onclick="return false">ADHD resources</a></li>
+              <li><a href="#" onclick="return false">Asthma resources</a></li>
+              <li><a href="#" onclick="return false">Concussion resources</a></li>
+              <li><a href="#" onclick="return false">Dosing information</a></li>
+              <li><a href="#" onclick="return false">Policies</a></li>
+            </ul>
+            <p class="small" style="margin-top:12px"><span class="ph">Links carry over the existing resource pages</span></p>
+          </div>
+          <div>
+            <h3 style="font-size:1.4rem;margin-bottom:6px">From the office</h3>
+            <div class="news">
+              <article><time datetime="2026-10-14" class="num">Oct 14, 2026</time><div><h3>Winter is coming</h3><p style="margin:0">Cold and cough season is close. We test for flu, Covid, RSV and strep right in the office, and you can call at 8am for same-day availability.</p></div></article>
+              <article><time datetime="2026-09-02" class="num">Sep 2, 2026</time><div><h3>Closed Labor Day</h3><p style="margin:0">Closed Monday, Sept 7. Open Saturday, Sept 5 for regular Saturday hours.</p></div></article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit -->
+    <section class="dest" id="visit" aria-labelledby="h-visit">
+      <div class="route"><div class="wrap"><svg width="40" height="40" aria-hidden="true"><use href="#i-pin"/></svg><h2 id="h-visit">Hours &amp; directions</h2></div></div>
+      <div class="wrap two">
+        <div>
+          <table class="hours">
+            <caption class="small" style="text-align:left;caption-side:bottom;padding-top:12px">Phones answered during office hours; after hours the answering service reaches the on-call provider.</caption>
+            <tbody>
+              <tr data-days="1,2,3,4,5"><th scope="row">Monday to Friday</th><td class="num">8:00am to 5:00pm<br><span class="small">Closed for lunch 12 to 1</span></td></tr>
+              <tr data-days="6"><th scope="row">Saturday</th><td><span class="ph">Morning clinic: 8:00 to 12:00 or 8:30 to 12:30? The site lists both.</span></td></tr>
+              <tr data-days="0"><th scope="row">Sunday</th><td>Closed. Provider on call.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <p class="addr">99 Court St, Suite 1<br>Middlebury, VT 05753</p>
+          <ul class="contact-lines">
+            <li>Phone <a class="num" href="tel:+18023881338"><strong>(802) 388-1338</strong></a></li>
+            <li>Fax <span class="num">(802) 388-8244</span></li>
+            <li>Email <a href="mailto:staff@rainbowvt.com">staff@rainbowvt.com</a> <span class="small">(not for urgent or medical questions)</span></li>
+          </ul>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=99+Court+St+Suite+1+Middlebury+VT+05753" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#i-pin"/></svg>Get directions</a>
+          <p class="small" style="margin-top:16px"><span class="ph">Parking and entrance note, e.g. which door to use</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Schools -->
+    <section class="dest" id="schools" aria-labelledby="h-sch">
+      <div class="route violet"><div class="wrap"><svg width="40" height="40" aria-hidden="true"><use href="#i-arrow"/></svg><h2 id="h-sch">For school staff</h2></div></div>
+      <div class="wrap">
+        <p class="big-p">School nurses and staff can reach the office at <a class="num" href="tel:+18023881338">(802) 388-1338</a>. <span class="ph">Named school contact, if the practice has one</span></p>
+        <p><span class="ph">Forms and school contact details carried over from the current School Personnel page</span></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p style="margin:0;color:#fff"><strong>Rainbow Pediatrics</strong> · 99 Court St, Suite 1, Middlebury, VT 05753 · <a class="num" href="tel:+18023881338">(802) 388-1338</a></p>
+      <p style="margin:0">The name, details and services shown belong to Rainbow Pediatrics. This page is a concept redesign by Doghouse Media, not the practice's official website, and has not been reviewed or approved by the practice.</p>
+    </div>
+  </footer>
+
+  <a class="callbar" href="tel:+18023881338"><div><strong class="num">Call (802) 388-1338</strong><span>Same-day sick visits: call at 8am</span></div><svg width="28" height="28" aria-hidden="true"><use href="#i-phone"/></svg></a>
+
+  <script>
+    // Highlight today's row in the hours table and show the local time on the directory board.
+    (function () {
+      var d = new Date(), day = d.getDay();
+      document.querySelectorAll('.hours tr[data-days]').forEach(function (tr) {
+        if (tr.dataset.days.split(',').indexOf(String(day)) > -1) tr.classList.add('today-row');
+      });
+      // Board status from the weekday hours on the current site (Saturday unconfirmed, so it isn't claimed).
+      var st = document.getElementById('status');
+      function tick() {
+        var n = new Date(), dd = n.getDay(), m = n.getHours() * 60 + n.getMinutes(), t;
+        if (dd >= 1 && dd <= 5 && m >= 480 && m < 720) t = 'Open now · until noon';
+        else if (dd >= 1 && dd <= 5 && m >= 720 && m < 780) t = 'Lunch · back at 1pm';
+        else if (dd >= 1 && dd <= 5 && m >= 780 && m < 1020) t = 'Open now · until 5pm';
+        else if (dd === 6) t = 'Saturday clinic · call to check';
+        else t = 'Closed · provider on call, same number';
+        st.textContent = t;
+      }
+      tick(); setInterval(tick, 60000);
+    })();
+
+    // Demo form: validates, then shows a notice. Sends nothing.
+    (function () {
+      var f = document.getElementById('newform'), err = document.getElementById('err'), sent = document.getElementById('sent');
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var bad = [];
+        ['name', 'phone'].forEach(function (n) {
+          var el = f.elements[n], ok = n === 'phone' ? el.value.replace(/\D/g, '').length >= 10 : el.value.trim().length > 0;
+          el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+          if (!ok) bad.push(n === 'phone' ? 'a phone number with area code' : 'your name');
+        });
+        if (bad.length) { err.textContent = 'Please add ' + bad.join(' and ') + '.'; f.elements[bad[0].indexOf('phone') > -1 ? 'phone' : 'name'].focus(); return; }
+        err.textContent = ''; f.hidden = true; sent.hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>
