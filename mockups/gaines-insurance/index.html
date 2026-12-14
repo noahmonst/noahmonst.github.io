@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gaines Insurance Agency, Vergennes VT (concept redesign by Doghouse Media)</title>
+<meta name="description" content="Concept redesign by Doghouse Media for Gaines Insurance Agency, Vergennes, Vermont. Not the agency's official website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&family=Overpass+Mono:wght@500;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #00563f;
+    --green-deep: #003f2e;
+    --white: #ffffff;
+    --road: #23262a;
+    --board: #121212;
+    --amber: #ffb000;
+    --yellow: #f2c200;
+    --blue: #1f4e9c;
+    --blue-deep: #173c78;
+    --paper: #eef1ec;
+    --ink: #15201b;
+    --ink-soft: #3d4a43;
+    --sign: "Overpass", "Segoe UI", sans-serif;
+    --read: "Atkinson Hyperlegible", "Segoe UI", sans-serif;
+    --mono: "Overpass Mono", ui-monospace, monospace;
+    --gut: clamp(16px, 4vw, 48px);
+    --max: 1240px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 120px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--read); font-size: 1.0625rem; line-height: 1.6; }
+  ::selection { background: var(--yellow); color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; border-radius: 4px; box-shadow: 0 0 0 6px var(--ink); }
+  a { color: var(--green); text-underline-offset: .2em; text-decoration-thickness: 2px; }
+  a:hover { color: var(--green-deep); }
+  html { scrollbar-color: var(--green) var(--paper); }
+  img, svg { display: block; max-width: 100%; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gut); }
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; letter-spacing: 0; white-space: nowrap; }
+
+  /* placeholders: details to confirm with the agency */
+  .ph { background: #fff4c2; color: #3b3000; border: 1.5px dashed #8a6a00; border-radius: 4px; padding: 1px 7px; font-family: var(--read); font-size: max(.86em, .8rem); font-weight: 400; letter-spacing: 0; text-transform: none; line-height: 1.5; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+  /* concept label */
+  .top { position: sticky; top: 0; z-index: 60; }
+  .concept { background: var(--road); color: #f3f3f3; font-size: .86rem; line-height: 1.4; padding: 8px var(--gut); text-align: center; }
+  .concept b { color: var(--yellow); }
+  .concept .short { display: none; }
+
+  /* sign primitives: green field, white inset border, rounded corners */
+  .sign { background: var(--green); color: var(--white); border-radius: 16px; box-shadow: inset 0 0 0 5px var(--green), inset 0 0 0 8px var(--white), 0 10px 24px -14px rgba(0,0,0,.5); }
+  .sign.blue { background: var(--blue); box-shadow: inset 0 0 0 5px var(--blue), inset 0 0 0 8px var(--white), 0 10px 24px -14px rgba(0,0,0,.45); }
+  .sep { display: inline-block; margin: 0 .3em; }
+  .visit .btn-ghost { color: var(--green); }
+  .sign.white { background: var(--white); color: var(--ink); box-shadow: inset 0 0 0 5px var(--white), inset 0 0 0 8px var(--ink), 0 10px 24px -14px rgba(0,0,0,.35); }
+
+  /* top bar */
+  .bar { background: var(--green-deep); color: var(--white); border-bottom: 3px solid var(--white); }
+  .bar .wrap { display: flex; align-items: center; gap: 18px; min-height: 64px; }
+  .mark { display: flex; align-items: center; gap: 10px; color: var(--white); text-decoration: none; font-family: var(--sign); font-weight: 800; font-size: 1.2rem; letter-spacing: .01em; }
+  .mark svg { width: 34px; height: 36px; flex: none; }
+  .mark small { display: block; font-weight: 600; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; opacity: .92; }
+  .bar nav { margin-left: auto; display: flex; gap: 4px; }
+  .bar nav a { color: var(--white); text-decoration: none; font-family: var(--sign); font-weight: 700; font-size: .98rem; padding: 8px 12px; border-radius: 8px; }
+  .bar nav a:hover { background: rgba(255,255,255,.12); color: var(--white); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: var(--sign); font-weight: 800; font-size: 1.08rem; letter-spacing: .01em; text-decoration: none; border-radius: 10px; padding: 14px 22px; min-height: 52px; border: 0; cursor: pointer; transition: transform .25s cubic-bezier(.16,1,.3,1), background-color .2s; }
+  .btn:active { transform: translateY(1px); }
+  .btn svg { width: 22px; height: 22px; flex: none; }
+  .btn-call { background: var(--green); color: var(--white); box-shadow: inset 0 0 0 3px var(--green), inset 0 0 0 5px var(--white); }
+  .btn-call:hover { background: var(--green-deep); color: var(--white); box-shadow: inset 0 0 0 3px var(--green-deep), inset 0 0 0 5px var(--white); }
+  .bar .btn-call, .visit .btn-call, .lane .btn-call, .office-first .btn-call { background: var(--white); color: var(--green); box-shadow: inset 0 0 0 3px var(--white), inset 0 0 0 5px var(--green); }
+  .bar .btn-call:hover, .visit .btn-call:hover, .lane .btn-call:hover, .office-first .btn-call:hover { background: #e7f2ec; color: var(--green-deep); }
+  .btn-ghost { background: var(--white); color: var(--green); box-shadow: inset 0 0 0 3px var(--green); }
+  .btn-ghost:focus-visible, .btn-call:focus-visible { box-shadow: inset 0 0 0 3px var(--green), 0 0 0 6px var(--ink); }
+  .btn-ghost:hover { background: #e7f2ec; color: var(--green-deep); }
+  .bar .btn { min-height: 44px; padding: 8px 16px; font-size: 1rem; }
+
+  /* hero: the junction sign */
+  .hero { padding: clamp(18px, 2.6vw, 32px) 0 clamp(36px, 5vw, 64px); background: linear-gradient(180deg, #dfe6e1 0%, var(--paper) 70%); }
+  .junction { padding: clamp(26px, 3.4vw, 44px) clamp(24px, 4.5vw, 64px) clamp(26px, 3vw, 40px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(18px, 3vw, 48px); align-items: center; }
+  .junction .route { display: flex; align-items: center; gap: 14px; font-family: var(--sign); font-weight: 800; font-size: clamp(1rem, 1.6vw, 1.3rem); letter-spacing: .08em; text-transform: uppercase; }
+  .junction .route svg { width: clamp(44px, 5vw, 60px); height: auto; }
+  .junction h1 { font-family: var(--sign); font-weight: 900; font-size: clamp(2.5rem, 6.2vw, 5.4rem); line-height: .95; letter-spacing: -.012em; margin: 14px 0 12px; text-wrap: balance; }
+  .junction .legend2 { font-family: var(--sign); font-weight: 700; font-size: clamp(1.15rem, 2.2vw, 1.75rem); line-height: 1.25; margin: 0; max-width: 34ch; }
+  .junction .legend2 span { white-space: nowrap; }
+  .arrow-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; font-family: var(--sign); font-weight: 800; font-size: clamp(1rem, 1.6vw, 1.35rem); text-transform: uppercase; letter-spacing: .06em; text-align: center; }
+  .arrow-wrap > svg { width: clamp(110px, 14vw, 190px); height: auto; }
+  .arrow-wrap .at { white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; }
+  .arrow-wrap .at svg { width: 34px; height: auto; flex: none; }
+  .arrow-path { stroke-dasharray: 420; stroke-dashoffset: 420; animation: draw 1.4s cubic-bezier(.16,1,.3,1) .35s forwards; }
+  .arrow-head { opacity: 0; animation: pop .4s ease-out 1.45s forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes pop { to { opacity: 1; } }
+
+  /* LED message board */
+  .vms { margin-top: 14px; background: var(--board); border-radius: 12px; padding: 14px clamp(14px, 2.5vw, 28px); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 18px; align-items: center; box-shadow: inset 0 0 0 3px #2b2b2b, 0 12px 26px -18px rgba(0,0,0,.8); }
+  .vms .lamp { width: 14px; height: 14px; border-radius: 50%; background: var(--amber); border: 3px solid #3a2a00; }
+  .vms .lamp.off { background: #5a4100; }
+  .vms .lamp.blink { animation: blink 1.2s steps(2, jump-none) infinite; }
+  @keyframes blink { 50% { background: #5a4100; } }
+  .vms p { margin: 0; }
+  .vms .msg { white-space: pre-line; font-family: var(--mono); font-weight: 700; color: var(--amber); text-transform: uppercase; font-size: clamp(1.05rem, 2.3vw, 1.6rem); line-height: 1.35; letter-spacing: .06em; min-height: 1.35em;
+    -webkit-mask-image: radial-gradient(circle at center, #000 62%, rgba(0,0,0,.35) 64%); -webkit-mask-size: 3px 3px; mask-image: radial-gradient(circle at center, #000 62%, rgba(0,0,0,.35) 64%); mask-size: 3px 3px; }
+  .vms .msg a { color: inherit; text-decoration: none; }
+  .vms .sub { grid-column: 2; color: #d8c79c; font-family: var(--read); font-size: .92rem; line-height: 1.45; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 22px; align-items: center; }
+  .hero-actions .btn { font-size: 1.15rem; padding: 16px 26px; }
+  .hero-actions .tf { font-size: .98rem; color: var(--ink-soft); }
+
+  /* sections */
+  section { padding: clamp(52px, 7vw, 100px) 0; }
+  .head { display: flex; align-items: flex-end; gap: 18px; margin-bottom: clamp(24px, 3.5vw, 40px); }
+  .head svg { width: 58px; height: auto; flex: none; }
+  h2 { font-family: var(--sign); font-weight: 900; font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+  .lede { font-size: 1.15rem; max-width: 62ch; margin: 14px 0 0; color: var(--ink-soft); }
+
+  /* historical marker */
+  .history { background: var(--paper); }
+  .marker-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+  .marker { padding: clamp(28px, 4vw, 48px); border-radius: 22px 22px 10px 10px; }
+  .marker .seal { width: 64px; height: 64px; border: 3px solid var(--white); border-radius: 50%; display: grid; place-items: center; font-family: var(--sign); font-weight: 900; font-size: 1rem; line-height: 1; text-align: center; margin: 0 auto 16px; }
+  .marker .mk { font-family: var(--sign); font-weight: 900; font-size: clamp(1.5rem, 2.8vw, 2.1rem); text-transform: uppercase; text-align: center; letter-spacing: .03em; line-height: 1.1; margin: 0 0 18px; }
+  .marker p { font-family: var(--read); font-size: 1.08rem; line-height: 1.6; margin: 0 0 14px; max-width: 60ch; }
+  .marker p:last-child { margin-bottom: 0; }
+  .marker .post { width: 26px; height: 46px; margin: 0 auto; background: #7a8188; }
+  .facts { display: grid; gap: 22px; padding-top: 6px; }
+  .fact { border-top: 3px solid var(--green); padding-top: 14px; }
+  .fact b { display: block; font-family: var(--sign); font-weight: 800; font-size: 1.35rem; line-height: 1.2; margin-bottom: 4px; }
+  .fact p { margin: 0; color: var(--ink-soft); }
+
+  /* coverage gantry */
+  .coverage { background: var(--road); color: var(--white); position: relative; }
+  .coverage .lede { color: #c9cfd4; }
+  .coverage .head svg path.sh { fill: var(--white); }
+  .gantry { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.2vw, 26px); }
+  .lane { padding: 22px 26px 24px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 18px; align-items: start; }
+  .lane .tab { grid-row: span 2; width: 58px; height: 64px; position: relative; }
+  .lane .tab svg { width: 100%; height: 100%; }
+  .lane h3 { font-family: var(--sign); font-weight: 900; font-size: clamp(1.45rem, 2.4vw, 1.9rem); line-height: 1.05; margin: 6px 0 2px; }
+  .lane p { margin: 0; font-size: 1.02rem; line-height: 1.5; color: #e6f1ec; }
+  .lane.wide { grid-column: 1 / -1; grid-template-columns: auto minmax(0, 1fr) auto; }
+  .lane.wide h3, .lane.wide p { grid-column: 2; }
+  .lane.wide .btn { grid-column: 3; grid-row: 1 / span 2; align-self: center; }
+  .fine { margin-top: 28px; font-size: .92rem; color: #b8c0c6; max-width: 90ch; }
+
+  /* credits: regulatory white signs */
+  .credits { background: var(--paper); }
+  .credit-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+  .reg { padding: 30px 30px 26px; border-radius: 12px; }
+  .reg h3 { font-family: var(--sign); font-weight: 900; text-transform: uppercase; font-size: 1.55rem; letter-spacing: .03em; line-height: 1.05; margin: 0 0 16px; text-align: center; }
+  .reg ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .reg li { font-family: var(--sign); font-weight: 700; font-size: 1.1rem; line-height: 1.3; padding: 10px 0; border-top: 2px solid #d9ddda; display: flex; justify-content: space-between; gap: 14px; }
+  .reg li span { font-family: var(--read); font-weight: 400; font-size: .98rem; color: var(--ink-soft); text-align: right; }
+  .creds p { max-width: 58ch; }
+  .creds .badge-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0; }
+  .badge { font-family: var(--sign); font-weight: 800; font-size: 1rem; background: var(--white); color: var(--ink); border-radius: 8px; padding: 10px 14px; box-shadow: inset 0 0 0 2px var(--ink); }
+  .badge small { display: block; font-weight: 600; font-size: .8rem; color: var(--ink-soft); }
+
+  /* claims: warning + service signs */
+  .claims { background: #e6e9ee; }
+  .claims[data-state="after"] { background: var(--yellow); color: var(--ink); }
+  .claims[data-state="after"] .lede { color: #2b2400; }
+  .claims[data-state="office"] .diamond { display: none; }
+  .claims[data-state="office"] .claim-lead { grid-template-columns: minmax(0, 1fr); }
+  .claims.flash .claim-lead { animation: flash .6s cubic-bezier(.16,1,.3,1); }
+  @keyframes flash { from { transform: scale(.97); opacity: .4; } }
+  .claim-lead { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(18px, 3vw, 40px); align-items: center; margin-bottom: clamp(26px, 4vw, 44px); }
+  .diamond { width: clamp(108px, 13vw, 150px); aspect-ratio: 1; }
+  .claim-lead h2 { color: inherit; }
+  .toggle { display: inline-flex; margin-top: 18px; border-radius: 10px; background: var(--white); box-shadow: inset 0 0 0 2px var(--ink); padding: 4px; gap: 4px; }
+  .toggle button { font-family: var(--sign); font-weight: 800; font-size: .98rem; border: 0; border-radius: 7px; padding: 10px 16px; background: transparent; color: var(--ink); cursor: pointer; min-height: 44px; }
+  .toggle button[aria-pressed="true"] { background: var(--ink); color: var(--yellow); }
+  .office-first { padding: 24px 28px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin-bottom: 26px; }
+  .office-first p { margin: 0; font-family: var(--sign); font-weight: 700; font-size: 1.2rem; line-height: 1.35; flex: 1 1 320px; }
+  .claims[data-state="after"] .office-first { display: none; }
+  .dir { display: grid; gap: clamp(14px, 2vw, 22px); }
+  .head-liner { padding: clamp(24px, 3vw, 36px) clamp(24px, 3.5vw, 44px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 32px; align-items: center; }
+  .head-liner h3 { font-family: var(--sign); font-weight: 900; font-size: clamp(1.7rem, 3.6vw, 2.8rem); line-height: 1; margin: 0; }
+  .head-liner .note { font-size: 1rem; color: #dfe7f6; margin: 6px 0 0; }
+  .lines { display: grid; gap: 8px; justify-items: end; }
+  .tel { display: inline-flex; align-items: baseline; gap: 10px; color: var(--white); text-decoration: none; font-family: var(--mono); font-weight: 700; font-size: clamp(1.15rem, 2vw, 1.5rem); padding: 6px 10px; border-radius: 8px; white-space: nowrap; }
+  .tel small { font-family: var(--sign); font-weight: 700; font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; color: #dfe7f6; }
+  .tel:hover { background: rgba(255,255,255,.14); color: var(--white); }
+  .undercard { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 18px); }
+  .svc { padding: 18px 22px 20px; }
+  .svc h4 { font-family: var(--sign); font-weight: 800; font-size: 1.22rem; line-height: 1.1; margin: 4px 0 8px; }
+  .svc .tel { font-size: 1.05rem; padding: 3px 6px; margin-left: -6px; }
+  .svc .tel small { font-size: .72rem; }
+  .svc.small h4 { font-size: 1.05rem; }
+  .claim-rule { margin-top: 22px; font-size: .98rem; max-width: 80ch; }
+
+  /* quote */
+  .quote { background: var(--paper); }
+  .quote-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+  .form { padding: clamp(24px, 3.4vw, 40px); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field { display: grid; gap: 6px; margin-bottom: 16px; }
+  .field label, .field legend { font-family: var(--sign); font-weight: 800; font-size: 1rem; }
+  .field input, .field select, .field textarea { font: inherit; font-size: 1.05rem; color: var(--ink); background: #fbfcfb; border: 2px solid #59645e; border-radius: 8px; padding: 12px 14px; min-height: 50px; width: 100%; }
+  .field textarea { min-height: 110px; resize: vertical; }
+  .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { border-color: var(--green); }
+  .field .err { color: #9b1c1c; font-size: .92rem; display: none; }
+  .field.bad .err { display: block; }
+  .field.bad input { border-color: #9b1c1c; }
+  fieldset.field { border: 0; padding: 0; margin: 0 0 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips label { font-family: var(--sign); font-weight: 700; font-size: .98rem; display: inline-flex; align-items: center; gap: 8px; border: 2px solid #59645e; border-radius: 999px; padding: 8px 14px; cursor: pointer; min-height: 44px; }
+  .chips input { accent-color: var(--green); width: 18px; height: 18px; }
+  .chips label:has(input:checked) { background: var(--green); color: var(--white); border-color: var(--green); }
+  .form .btn { width: 100%; margin-top: 6px; background: var(--green); color: var(--white); }
+  .form .btn:hover { background: var(--green-deep); color: var(--white); }
+  .form .btn[disabled] { opacity: .6; cursor: progress; }
+  .sent { display: none; margin-top: 16px; padding: 14px 16px; border-radius: 8px; background: #e2f1e8; border: 2px solid var(--green); font-weight: 700; }
+  .sent.show { display: block; }
+  .steps { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+  .steps li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: start; }
+  .steps svg { width: 44px; height: 44px; }
+  .steps b { font-family: var(--sign); font-size: 1.15rem; display: block; }
+
+  /* visit: mileage sign */
+  .visit { background: var(--green-deep); color: var(--white); }
+  .visit a { color: var(--white); }
+  .visit-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+  .mileage { padding: clamp(26px, 3.4vw, 40px); }
+  .mileage .ml { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 20px; align-items: baseline; padding: 12px 0; border-top: 2px solid rgba(255,255,255,.35); font-family: var(--sign); }
+  .mileage .ml:first-child { border-top: 0; }
+  .mileage .ml b { font-weight: 900; font-size: clamp(1.25rem, 2.2vw, 1.7rem); line-height: 1.15; }
+  .mileage .ml span { font-weight: 700; font-size: 1.05rem; text-align: right; }
+  .hours { width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 1.05rem; }
+  .hours th { text-align: left; font-family: var(--sign); font-weight: 800; padding: 9px 0; }
+  .hours td { text-align: right; padding: 9px 0; font-family: var(--mono); font-weight: 500; }
+  .hours tr { border-top: 1px solid rgba(255,255,255,.28); }
+  .hours tr.today th, .hours tr.today td { color: var(--yellow); }
+  .people { margin-top: 26px; }
+  .people h3 { font-family: var(--sign); font-weight: 800; font-size: 1.3rem; margin: 0 0 10px; }
+  .people ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .people a { display: inline-block; font-family: var(--sign); font-weight: 700; text-decoration: none; background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.5); border-radius: 999px; padding: 8px 14px; min-height: 44px; }
+  .people a:hover { background: rgba(255,255,255,.2); }
+  .people p { font-size: .95rem; color: #cfe3d9; margin: 12px 0 0; }
+
+  footer.site { background: var(--road); color: #d3d8dc; padding: 40px 0 110px; font-size: .95rem; }
+  footer.site .wrap { display: grid; gap: 12px; }
+  footer.site a { color: var(--white); }
+  footer.site b { color: var(--white); }
+
+  /* phone action bar */
+  .dock { display: none; }
+
+  @media (max-width: 980px) {
+    .top { display: contents; }
+    .concept { position: sticky; top: 0; z-index: 60; }
+    .bar nav { display: none; }
+    .bar .btn { display: none; }
+    html { scroll-padding-top: 90px; }
+    .dock { display: grid; grid-template-columns: repeat(3, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; background: var(--green-deep); border-top: 3px solid var(--white); padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); gap: 8px; }
+    .dock a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 54px; border-radius: 10px; font-family: var(--sign); font-weight: 800; font-size: .95rem; text-decoration: none; color: var(--white); background: rgba(255,255,255,.08); }
+    .dock a.call { background: var(--white); color: var(--green); }
+    .dock svg { width: 22px; height: 22px; }
+    .marker-grid, .credit-grid, .quote-grid, .visit-grid { grid-template-columns: minmax(0, 1fr); }
+    .undercard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 720px) {
+    body { font-size: 1.02rem; }
+    .concept .long { display: none; }
+    .concept .short { display: inline; }
+    .chips label { min-height: 44px; padding: 6px 14px; line-height: 1.2; }
+    .bar .wrap { min-height: 56px; }
+    .bar .btn { display: none; }
+    html { scroll-padding-top: 90px; }
+    .junction { grid-template-columns: minmax(0, 1fr); padding: 28px 24px 26px; }
+    .junction h1 { margin-top: 14px; }
+    .arrow-wrap { flex-direction: row; justify-content: flex-start; text-align: left; gap: 14px; }
+    .arrow-wrap > svg { width: 92px; }
+    .vms { grid-template-columns: auto minmax(0, 1fr); }
+    .hero-actions .btn { flex: 1 1 100%; }
+    .gantry { grid-template-columns: minmax(0, 1fr); }
+    .lane.wide { grid-template-columns: auto minmax(0, 1fr); }
+    .lane.wide .btn { grid-column: 1 / -1; grid-row: auto; margin-top: 12px; }
+    .lane.wide h3, .lane.wide p { grid-column: 2; }
+    .head-liner { grid-template-columns: minmax(0, 1fr); }
+    .lines { justify-items: start; }
+    .undercard { grid-template-columns: minmax(0, 1fr); }
+    .claim-lead { grid-template-columns: minmax(0, 1fr); }
+    .diamond { width: 96px; }
+    .row { grid-template-columns: minmax(0, 1fr); }
+    .reg li { flex-direction: column; gap: 2px; }
+    .reg li span { text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .arrow-path { animation: none; stroke-dashoffset: 0; }
+    .arrow-head { animation: none; opacity: 1; }
+    .vms .lamp.blink { animation: none; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+<div class="concept" role="note"><span class="long"><b>Concept redesign</b> by Doghouse Media for Gaines Insurance Agency. Not Gaines Insurance Agency's official website. <span class="ph">Dashed boxes</span> mark details to confirm with the agency.</span><span class="short"><b>Concept redesign</b> by Doghouse Media for Gaines Insurance Agency. Not the agency's official website. <span class="ph">Dashed</span> = to confirm.</span></div>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Gaines Insurance Agency, home">
+      <svg viewBox="0 0 34 36" aria-hidden="true"><path d="M3 2h28v6c0 9-3 14-6 18-2.5 3.4-5.5 5.6-8 8-2.5-2.4-5.5-4.6-8-8C6 22 3 17 3 8z" fill="#fff"/><text x="17" y="22" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="900" font-size="15" fill="#003f2e">G</text></svg>
+      <span>Gaines Insurance<small>Vergennes<span class="sep">•</span>since 1961</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#coverage">Coverage</a>
+      <a href="#claims">Claims</a>
+      <a href="#quote">Get a quote</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="btn btn-call" href="tel:+18028772878">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.58 3.6a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
+      <span class="num">802-877-2878</span>
+    </a>
+  </div>
+</header>
+</div>
+
+<main id="top">
+  <!-- first viewport: the junction sign -->
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap">
+      <div class="sign junction">
+        <div>
+          <h1 id="h1">Gaines Insurance Agency</h1>
+          <p class="legend2">Auto<span class="sep">•</span>Home<span class="sep">•</span>Farm<span class="sep">•</span>Business. <span>Vergennes, since 1961.</span></p>
+        </div>
+        <div class="arrow-wrap" aria-hidden="true">
+          <svg viewBox="0 0 190 170">
+            <path class="arrow-path" d="M40 160 V100 C40 70 60 54 92 54 H150" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="butt"/>
+            <path class="arrow-head" d="M140 20 L186 54 L140 88 Z" fill="#fff"/>
+          </svg>
+          <span class="at"><svg viewBox="0 0 60 64" aria-hidden="true"><path d="M4 4h52v8c0 18-6 28-12 36-5 6-10 10-14 13-4-3-9-7-14-13C10 40 4 30 4 12z" fill="#fff"/><path d="M8 8h44v4c0 16-5 25-10 32-4 5-8 8.5-12 11.5-4-3-8-6.5-12-11.5-5-7-10-16-10-32z" fill="none" stroke="#111" stroke-width="2.2"/><text x="30" y="40" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="900" font-size="30" fill="#111">7</text></svg>154 Monkton Rd</span>
+        </div>
+      </div>
+
+      <div class="vms" aria-live="polite">
+        <span class="lamp" id="lamp" aria-hidden="true"></span>
+        <p class="msg" id="msg"><a href="tel:+18028772878">Office open
+call 802-877-2878</a></p>
+        <p class="sub" id="msgsub">A person answers during office hours. Mon-Thu 8-5, Fri 8-12 and 1-4:30.</p>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-call" href="tel:+18028772878">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.58 3.6a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
+          Call the office
+        </a>
+        <a class="btn btn-ghost" href="#quote">Request a quote</a>
+        <span class="tf">Toll-free <a class="num" href="tel:+18006492878">800-649-2878</a></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- history: roadside marker -->
+  <section class="history" aria-labelledby="h-history">
+    <div class="wrap marker-grid">
+      <div>
+        <div class="sign marker">
+          <div class="seal" aria-hidden="true">EST.<br>1961</div>
+          <h2 id="h-history" class="mk">Ward Merrill's Store</h2>
+          <p>Allen W. Gaines started the agency in 1961 out of a small office in his home. When his father-in-law, Ward Merrill, retired from the general store at the corner of Route 7 and Monkton Road, Allen bought the store and turned it into the office. It's still where you'll find us.</p>
+          <p>The agency began with farm insurance. Allen's sons joined in the late 1970s and early '80s as the business grew into auto and home. Allen has passed on, and every day the office works to keep his tradition of service.</p>
+        </div>
+        <div class="post" aria-hidden="true"></div>
+      </div>
+      <div>
+        <h2>A local agent who still makes house calls.</h2>
+        <p class="lede">Gaines insures Addison and southern Chittenden Counties. New here? Ask around. You'll hear about the people in this office before you hear about the price.</p>
+        <div class="facts">
+          <div class="fact"><b>More than half a century</b><p>Insuring Vermonters from the same corner of Route 7 since 1961.</p></div>
+          <div class="fact"><b>Farm roots</b><p>Co-operative Insurance Companies, based in Middlebury since 1915, has been a cornerstone of the agency from the start: fast, fair claims with a local touch.</p></div>
+          <div class="fact"><b>More than one company</b><p>The agency also represents Concord, Progressive, Kemper, Hartford and others, so the right coverage and price can come from more than one place.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- coverage: overhead gantry -->
+  <section class="coverage" id="coverage" aria-labelledby="h-coverage">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2 id="h-coverage">What we cover</h2>
+          <p class="lede">Seven lanes, one office. Tell us what you drive, own, farm or build, and we'll find the company that fits.</p>
+        </div>
+      </div>
+
+      <div class="gantry">
+        <article class="sign lane">
+          <div class="tab"><svg viewBox="0 0 58 64" aria-hidden="true"><path d="M3 3h52v7c0 17-6 27-11 34-4.5 6-9.5 9.5-15 14-5.5-4.5-10.5-8-15-14C9 37 3 27 3 10z" fill="#fff"/><text x="29" y="40" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="900" font-size="26" fill="#00563f">1</text></svg></div>
+          <h3>Auto</h3>
+          <p>Cars, pickups, vans, trailers, motorhomes, classic and antique autos.</p>
+        </article>
+        <article class="sign lane">
+          <div class="tab"><svg viewBox="0 0 58 64" aria-hidden="true"><path d="M3 3h52v7c0 17-6 27-11 34-4.5 6-9.5 9.5-15 14-5.5-4.5-10.5-8-15-14C9 37 3 27 3 10z" fill="#fff"/><text x="29" y="40" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="900" font-size="26" fill="#00563f">2</text></svg></div>
+          <h3>Home</h3>
+          <p>Homes, mobile homes, renters' property, camps and condominiums.</p>
+        </article>
+        <article class="sign lane">
+          <div class="tab"><svg viewBox="0 0 58 64" aria-hidden="true"><path d="M3 3h52v7c0 17-6 27-11 34-4.5 6-9.5 9.5-15 14-5.5-4.5-10.5-8-15-14C9 37 3 27 3 10z" fill="#fff"/><text x="29" y="40" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="900" font-size="26" fill="#00563f">3</text></svg></div>
+          <h3>Farm</h3>
+          <p>Dairy, horse, pig, vegetable and flower farms, large and small. Safety tips: <a href="https://vimeo.com/197105194/2f873edb57" style="color:#fff">Fire Safety on Vermont Farms</a> (video).</p>
+        </article>
+        <article class="sign lane">
+          <div class="tab"><svg viewBox="0 0 58 64" aria-hidden="true"><path d="M3 3h52v7c0 17-6 27-11 34-4.5 6-9.5 9.5-15 14-5.5-4.5-10.5-8-15-14C9 37 3 27 3 10z" fill="#fff"/><text x="29" y="40" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="900" font-size="26" fill="#00563f">4</text></svg></div>
+          <h3>Contractors</h3>
+          <p>Builders, electricians, plumbers, excavators and other trades.</p>
+        </article>
+        <article class="sign lane">
+          <div class="tab"><svg viewBox="0 0 58 64" aria-hidden="true"><path d="M3 3h52v7c0 17-6 27-11 34-4.5 6-9.5 9.5-15 14-5.5-4.5-10.5-8-15-14C9 37 3 27 3 10z" fill="#fff"/><text x="29" y="40" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="900" font-size="26" fill="#00563f">5</text></svg></div>
+          <h3>Small business</h3>
+          <p>From apartment buildings to bed and breakfasts.</p>
+        </article>
+        <article class="sign lane">
+          <div class="tab"><svg viewBox="0 0 58 64" aria-hidden="true"><path d="M3 3h52v7c0 17-6 27-11 34-4.5 6-9.5 9.5-15 14-5.5-4.5-10.5-8-15-14C9 37 3 27 3 10z" fill="#fff"/><text x="29" y="40" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="900" font-size="26" fill="#00563f">6</text></svg></div>
+          <h3>Recreation</h3>
+          <p>Boats, motorcycles, snowmobiles, ATVs and antique tractors.</p>
+        </article>
+        <article class="sign lane wide">
+          <div class="tab"><svg viewBox="0 0 58 64" aria-hidden="true"><path d="M3 3h52v7c0 17-6 27-11 34-4.5 6-9.5 9.5-15 14-5.5-4.5-10.5-8-15-14C9 37 3 27 3 10z" fill="#fff"/><text x="29" y="40" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="900" font-size="26" fill="#00563f">7</text></svg></div>
+          <h3>Flood</h3>
+          <p>Flood insurance for homes and contents. Standard home policies usually don't cover flooding, so ask about it.</p>
+          <a class="btn btn-call" href="#quote">Ask for a quote</a>
+        </article>
+      </div>
+      <p class="fine">Nothing on this website is a guarantee that insurance will be provided, or that the agency is obligated to obtain insurance for a website visitor. Misstated or missing information can change the price, or lead the insurance company to decline or rescind coverage.</p>
+    </div>
+  </section>
+
+  <!-- credits and credentials -->
+  <section class="credits" aria-labelledby="h-credits">
+    <div class="wrap credit-grid">
+      <div class="sign white reg">
+        <h3>Credits<br>you may get</h3>
+        <ul>
+          <li>Good driving record <span>auto</span></li>
+          <li>Good student <span>auto</span></li>
+          <li>Airbags, anti-lock brakes, daytime running lights <span>auto</span></li>
+          <li>Smoke alarms, fire extinguishers <span>home</span></li>
+          <li>Newer construction, good loss history <span>home</span></li>
+          <li>Non-smoker, good credit <span>auto and home</span></li>
+          <li>Auto and home with one company <span>renters too</span></li>
+        </ul>
+      </div>
+      <div class="creds">
+        <h2 id="h-credits">Small credits add up. We look for all of them.</h2>
+        <p class="lede">Each company offers its own discounts, and a few say thank you with renewal discounts. On their own some are small; together they can make a real difference to your premium. The agents keep up with continuing education so they can lay out your options plainly.</p>
+        <div class="badge-row">
+          <span class="badge">CIC, AAI<small>Certified Insurance Counselor · Accredited Adviser in Insurance</small></span>
+          <span class="badge">CRIS<small>Construction Risk Insurance Specialist</small></span>
+        </div>
+        <p><span class="ph">Optional: a short note or photo of each person in the office, if you'd like to be shown</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- claims -->
+  <section class="claims" id="claims" data-state="office" aria-labelledby="h-claims">
+    <div class="wrap">
+      <div class="claim-lead">
+        <svg class="diamond" viewBox="0 0 150 150" aria-hidden="true"><rect x="22" y="22" width="106" height="106" rx="10" transform="rotate(45 75 75)" fill="#f2c200" stroke="#111" stroke-width="5"/><rect x="31" y="31" width="88" height="88" rx="6" transform="rotate(45 75 75)" fill="none" stroke="#111" stroke-width="3"/><path d="M75 38 L75 88" stroke="#111" stroke-width="12" stroke-linecap="round"/><circle cx="75" cy="108" r="7" fill="#111"/></svg>
+        <div>
+          <h2 id="h-claims">Had an accident or a storm?</h2>
+          <p class="lede" id="claim-lede">During office hours, call us first and we'll help you start the claim. After hours, call your insurance company directly at the number below.</p>
+          <div class="toggle" role="group" aria-label="Show claim help for">
+            <button type="button" data-set="office" aria-pressed="true">Office hours</button>
+            <button type="button" data-set="after" aria-pressed="false">After hours</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sign office-first">
+        <p>During office hours, call and a person will help you start the claim.</p>
+        <a class="btn btn-call" href="tel:+18028772878"><span class="num">802-877-2878</span></a>
+        <a class="btn btn-ghost" href="tel:+18006492878"><span class="num">800-649-2878</span></a>
+      </div>
+
+      <div class="dir">
+        <article class="sign blue head-liner">
+          <div>
+            <h3>Co-operative Insurance Companies</h3>
+            <p class="note">Middlebury, VT. The agency's cornerstone company.</p>
+          </div>
+          <div class="lines">
+            <a class="tel" href="tel:+18003886638"><small>Claims</small>800-388-6638</a>
+            <a class="tel" href="tel:+18023887917"><small>Local</small>802-388-7917</a>
+            <a class="tel" href="tel:+18772108573"><small>Auto glass</small>877-210-8573</a>
+            <a class="tel" href="tel:+18552383167"><small>Roadside</small>855-238-3167</a>
+          </div>
+        </article>
+        <div class="undercard">
+          <article class="sign blue svc"><h4>Concord Group</h4><a class="tel" href="tel:+18006603838"><small>Claims</small>800-660-3838</a><br><a class="tel" href="tel:+18772546819"><small>Flood</small>877-254-6819</a><br><a class="tel" href="tel:+18664544326"><small>Roadside</small>866-454-4326</a></article>
+          <article class="sign blue svc"><h4>Progressive</h4><a class="tel" href="tel:+18007764737"><small>Claims and roadside</small>800-776-4737</a></article>
+          <article class="sign blue svc"><h4>Hartford</h4><a class="tel" href="tel:+18002435860"><small>Auto and home</small>800-243-5860</a><br><a class="tel" href="tel:+18003273636"><small>Commercial</small>800-327-3636</a></article>
+          <article class="sign blue svc"><h4>Kemper</h4><a class="tel" href="tel:+18003536737"><small>Claims</small>800-353-6737</a><br><a class="tel" href="tel:+18558493858"><small>Roadside</small>855-849-3858</a></article>
+          <article class="sign blue svc small"><h4>Acadia</h4><a class="tel" href="tel:+18007734300"><small>Claims</small>800-773-4300</a></article>
+          <article class="sign blue svc small"><h4>Acuity</h4><a class="tel" href="tel:+18002427666"><small>Claims</small>800-242-7666</a></article>
+          <article class="sign blue svc small"><h4>American Bankers (flood)</h4><a class="tel" href="tel:+18004234403"><small>Claims</small>800-423-4403</a></article>
+          <article class="sign blue svc small"><h4>Dairyland</h4><a class="tel" href="tel:+18004736879"><small>Claims</small>800-473-6879</a></article>
+          <article class="sign blue svc small"><h4>Foremost</h4><a class="tel" href="tel:+18005273907"><small>Claims</small>800-527-3907</a></article>
+          <article class="sign blue svc small"><h4>Hagerty</h4><a class="tel" href="tel:+18003850274"><small>Claims</small>800-385-0274</a></article>
+          <article class="sign blue svc small"><h4>Merchants</h4><a class="tel" href="tel:+18009525246"><small>Claims</small>800-952-5246</a></article>
+          <article class="sign blue svc small"><h4>VFIS</h4><a class="tel" href="tel:+18002331957"><small>Claims</small>800-233-1957</a></article>
+        </div>
+      </div>
+      <p class="claim-rule">A claim can't be reported, and coverage can't be bound or changed, by voicemail or email. Please talk to a person. Paying a bill? Payments go straight to your insurance company; call the office and we'll point you to the right page. <span class="ph">Confirm these numbers are current before launch</span></p>
+    </div>
+  </section>
+
+  <!-- quote -->
+  <section class="quote" id="quote" aria-labelledby="h-quote">
+    <div class="wrap quote-grid">
+      <div>
+        <h2 id="h-quote">Request a quote</h2>
+        <p class="lede">A few details are enough to start. Someone from the office gets back to you; nothing is bound until you've talked it through with a person.</p>
+        <ol class="steps">
+          <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="8" fill="#00563f"/><text x="22" y="30" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="900" font-size="20" fill="#fff">1</text></svg><div><b>Send the basics</b>What you'd like covered and how to reach you.</div></li>
+          <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="8" fill="#00563f"/><text x="22" y="30" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="900" font-size="20" fill="#fff">2</text></svg><div><b>We call you back</b><span class="ph">Typical reply time, e.g. "within one business day"</span></div></li>
+          <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="8" fill="#00563f"/><text x="22" y="30" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="900" font-size="20" fill="#fff">3</text></svg><div><b>Compare your options</b>Quotes from the companies that fit, explained plainly.</div></li>
+        </ol>
+      </div>
+      <form class="sign white form" id="qform" novalidate>
+        <div class="row">
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required><span class="err">Please add your name.</span></div>
+          <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required><span class="err">Add a phone number so we can call back.</span></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="f-email">Email (optional)</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+          <div class="field"><label for="f-town">Town</label><input id="f-town" name="town" autocomplete="address-level2"></div>
+        </div>
+        <fieldset class="field">
+          <legend>What would you like covered?</legend>
+          <div class="chips">
+            <label><input type="checkbox" name="cov" value="auto">Auto</label>
+            <label><input type="checkbox" name="cov" value="home">Home</label>
+            <label><input type="checkbox" name="cov" value="farm">Farm</label>
+            <label><input type="checkbox" name="cov" value="contractor">Contractor</label>
+            <label><input type="checkbox" name="cov" value="business">Business</label>
+            <label><input type="checkbox" name="cov" value="recreation">Recreation</label>
+            <label><input type="checkbox" name="cov" value="flood">Flood</label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="f-notes">Anything we should know?</label><textarea id="f-notes" name="notes" placeholder="Current company, renewal date, vehicles, acreage..."></textarea></div>
+        <button class="btn" type="submit">Send my request</button>
+        <p class="sent" id="sent" role="status">Demo only: this concept form doesn't send anything. On the real site, the office would get your request.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- visit -->
+  <section class="visit" id="visit" aria-labelledby="h-visit">
+    <div class="wrap visit-grid">
+      <div>
+        <h2 id="h-visit" style="margin-bottom:24px">Find the office</h2>
+        <div class="sign mileage">
+          <div class="ml"><b>154 Monkton Road</b><span>Vergennes, VT 05491</span></div>
+          <div class="ml"><b>Corner of Route 7</b><span>outskirts of Vergennes</span></div>
+          <div class="ml"><b>Mail</b><span>P.O. Box 133</span></div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-call" href="https://www.google.com/maps/search/?api=1&query=154+Monkton+Road+Vergennes+VT+05491">Get directions</a>
+          <a class="btn btn-ghost" href="tel:+18028772878"><span class="num">802-877-2878</span></a>
+        </div>
+      </div>
+      <div>
+        <table class="hours" aria-label="Office hours">
+          <tbody id="hours">
+            <tr data-d="1"><th scope="row">Monday</th><td>8:00-5:00</td></tr>
+            <tr data-d="2"><th scope="row">Tuesday</th><td>8:00-5:00</td></tr>
+            <tr data-d="3"><th scope="row">Wednesday</th><td>8:00-5:00</td></tr>
+            <tr data-d="4"><th scope="row">Thursday</th><td>8:00-5:00</td></tr>
+            <tr data-d="5"><th scope="row">Friday</th><td>8:00-12:00, 1:00-4:30</td></tr>
+            <tr data-d="6"><th scope="row">Saturday</th><td>Closed</td></tr>
+            <tr data-d="0"><th scope="row">Sunday</th><td>Closed</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:.95rem;color:#cfe3d9">Fax <span class="num">802-877-2682</span> · <span class="ph">Holiday closures</span></p>
+        <div class="people">
+          <h3>Email someone in the office</h3>
+          <ul>
+            <li><a href="mailto:scott@gainesinsurance.com">Scott</a></li>
+            <li><a href="mailto:billijo@gainesinsurance.com">Billi-Jo</a></li>
+            <li><a href="mailto:jamie@gainesinsurance.com">Jamie</a></li>
+            <li><a href="mailto:lew@gainesinsurance.com">Lew</a></li>
+            <li><a href="mailto:paula@gainesinsurance.com">Paula</a></li>
+            <li><a href="mailto:snelson@gainesinsurance.com">Susan</a></li>
+            <li><a href="mailto:val@gainesinsurance.com">Val</a></li>
+          </ul>
+          <p>Email is fine for questions. To report a claim or change coverage, please call.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><b>Gaines Insurance Agency, Inc.</b> · 154 Monkton Road, Vergennes, VT 05491 · <a class="num" href="tel:+18028772878">802-877-2878</a></p>
+    <p>This is a concept redesign made by <b>Doghouse Media</b> to show what a new website could look like. It is not Gaines Insurance Agency's official website and was not made or approved by the agency. The business name, history, phone numbers and other details belong to Gaines Insurance Agency, Inc. and were taken from its public website. Official site: <a href="http://www.gainesinsurance.com">gainesinsurance.com</a>.</p>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Quick actions">
+  <a class="call" href="tel:+18028772878"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.58 3.6a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>Call</a>
+  <a href="#quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5z M14 3v5h5 M8 12h8 M8 16h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Quote</a>
+  <a href="#claims"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12z M12 7v6 M12 16.5v.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>Claims</a>
+</nav>
+
+<script>
+(function () {
+  // Office state from Vermont local time: Mon-Thu 8-17, Fri 8-12 and 13-16:30.
+  var DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function vtNow() {
+    var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+    var o = {}; parts.forEach(function (p) { o[p.type] = p.value; });
+    var d = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday);
+    return { day: d, min: (+o.hour) * 60 + (+o.minute) };
+  }
+  function windows(d) {
+    if (d >= 1 && d <= 4) return [[480, 1020]];
+    if (d === 5) return [[480, 720], [780, 990]];
+    return [];
+  }
+  function fmt(m) { var h = Math.floor(m / 60), mm = m % 60; return (h > 12 ? h - 12 : h) + ':' + (mm < 10 ? '0' : '') + mm; }
+  function state(now) {
+    var w = windows(now.day);
+    for (var i = 0; i < w.length; i++) if (now.min >= w[i][0] && now.min < w[i][1]) return { open: true, until: w[i][1] };
+    if (now.day === 5 && now.min >= 720 && now.min < 780) return { open: false, lunch: true };
+    // next opening
+    for (var k = 0; k < 8; k++) {
+      var d = (now.day + k) % 7, ws = windows(d);
+      for (var j = 0; j < ws.length; j++) if (k > 0 || ws[j][0] > now.min) return { open: false, next: (k === 0 ? 'today' : k === 1 ? 'tomorrow' : DAYS[d]) + ' at ' + fmt(ws[j][0]) };
+    }
+    return { open: false, next: 'Monday at 8:00' };
+  }
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var msg = document.getElementById('msg'), sub = document.getElementById('msgsub'), lamp = document.getElementById('lamp');
+  var claims = document.getElementById('claims'), lede = document.getElementById('claim-lede');
+  function setClaims(s) {
+    claims.dataset.state = s;
+    claims.querySelectorAll('.toggle button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === s)); });
+    lede.textContent = s === 'after'
+      ? 'The office is closed. Call your insurance company directly; its claim line is listed below. Then let us know in the morning.'
+      : 'During office hours, call us first and we’ll help you start the claim. After hours, call your insurance company directly at the number below.';
+  }
+  claims.querySelectorAll('.toggle button').forEach(function (b) { b.addEventListener('click', function () { setClaims(b.dataset.set); }); });
+
+  function typeOut(el, text, href) {
+    var a = document.createElement('a'); a.href = href; el.replaceChildren(a);
+    if (reduce) { a.textContent = text; return; }
+    var i = 0; (function step() { a.textContent = text.slice(0, ++i); if (i < text.length) setTimeout(step, 28); })();
+  }
+  var now = vtNow(), s = state(now);
+  if (s.open) {
+    typeOut(msg, 'Office open\ncall 802-877-2878', 'tel:+18028772878');
+    sub.textContent = 'A person answers. Open until ' + fmt(s.until) + ' today, Vermont time.';
+    lamp.className = 'lamp blink';
+    setClaims('office');
+  } else if (s.lunch) {
+    typeOut(msg, 'Closed for lunch\nback at 1:00', 'tel:+18028772878');
+    sub.textContent = 'Fridays the office closes 12 to 1. Claim emergency? Your company’s claim line is under Claims.';
+    lamp.className = 'lamp off';
+    setClaims('after');
+  } else {
+    typeOut(msg, 'Office closed\nclaim? call your company', '#claims');
+    sub.textContent = 'Opens ' + s.next + ', Vermont time. After-hours claim lines for every company are under Claims.';
+    lamp.className = 'lamp off';
+    setClaims('after');
+  }
+  document.querySelectorAll('a[href="#claims"]').forEach(function (l) { l.addEventListener('click', function () { if (!state(vtNow()).open) { setClaims('after'); claims.classList.remove('flash'); void claims.offsetWidth; claims.classList.add('flash'); } }); });
+  var row = document.querySelector('#hours tr[data-d="' + now.day + '"]'); if (row) row.classList.add('today');
+
+  // demo form: validates, sends nothing
+  var form = document.getElementById('qform'), sent = document.getElementById('sent');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = true;
+    ['f-name', 'f-phone'].forEach(function (id) {
+      var f = document.getElementById(id), wrap = f.closest('.field'), bad = !f.value.trim();
+      wrap.classList.toggle('bad', bad); f.setAttribute('aria-invalid', String(bad)); if (bad && ok) { f.focus(); ok = false; }
+    });
+    if (!ok) return;
+    var btn = form.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Sending…';
+    setTimeout(function () { btn.disabled = false; btn.textContent = 'Send my request'; sent.classList.add('show'); }, 600);
+  });
+})();
+</script>
+</body>
+</html>
